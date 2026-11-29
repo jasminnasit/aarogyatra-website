@@ -8,6 +8,7 @@ export const ROUTE_PATHS = {
   'about-us': '/about-us/',
   faqs: '/faqs/',
   'free-opinion': '/free-opinion/',
+  'medical-tourism-india-guide': '/medical-tourism-india-guide/',
   contact: '/contact/',
   'privacy-policy': '/privacy-policy/',
   'terms-of-service': '/terms-of-service/',

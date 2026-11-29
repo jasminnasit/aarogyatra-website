@@ -12,6 +12,7 @@ export default function Navbar({ activePage, setActivePage }) {
     { id: 'hospitals-packages', label: 'Hospitals & Packages' },
     { id: 'patient-journey', label: 'Your Journey' },
     { id: 'faqs', label: 'FAQs' },
+    { id: 'medical-tourism-india-guide', label: 'Blog' },
     { id: 'about-us', label: 'About Us' },
     { id: 'contact', label: 'Contact' },
   ];

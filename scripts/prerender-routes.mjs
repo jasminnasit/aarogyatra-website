@@ -59,6 +59,13 @@ const routeEntries = [
     intro: 'Get a clear treatment recommendation and transparent cost estimate from our physician-founders with zero obligation.'
   },
   {
+    urlPath: '/medical-tourism-india-guide/',
+    title: 'Medical Tourism in India: Guide for International Patients',
+    description: 'Explore medical tourism in India, treatment options, hospitals, costs and medical travel assistance for international patients.',
+    h1: 'Medical Tourism in India: A Complete Guide for International Patients',
+    intro: 'An informative guide for patients exploring healthcare options in India'
+  },
+  {
     urlPath: '/contact/',
     title: 'Contact Aarogyatra Global Care | International Patient Support & Enquiry',
     description: 'Send an enquiry to Aarogyatra Global Care for treatment options, hospital coordination, and medical travel guidance in India via WhatsApp, phone, or email.',

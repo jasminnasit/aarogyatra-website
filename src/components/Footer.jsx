@@ -81,6 +81,7 @@ export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
               <li><a href={getPathForRoute('hospitals-packages')} onClick={(e) => handleNavClick(e, 'hospitals-packages')} className="hover:text-teal-400 transition-colors">Hospitals & Packages</a></li>
               <li><a href={getPathForRoute('patient-journey')} onClick={(e) => handleNavClick(e, 'patient-journey')} className="hover:text-teal-400 transition-colors">Patient Journey</a></li>
               <li><a href={getPathForRoute('faqs')} onClick={(e) => handleNavClick(e, 'faqs')} className="hover:text-teal-400 transition-colors">FAQs</a></li>
+              <li><a href={getPathForRoute('medical-tourism-india-guide')} onClick={(e) => handleNavClick(e, 'medical-tourism-india-guide')} className="hover:text-teal-400 transition-colors">Medical Tourism Guide</a></li>
               <li><a href={getPathForRoute('about-us')} onClick={(e) => handleNavClick(e, 'about-us')} className="hover:text-teal-400 transition-colors">About Us</a></li>
               <li><a href={getPathForRoute('free-opinion')} onClick={(e) => handleNavClick(e, 'free-opinion')} className="hover:text-teal-400 transition-colors text-teal-300 font-medium">Free Medical Opinion</a></li>
               <li><a href={getPathForRoute('contact')} onClick={(e) => handleNavClick(e, 'contact')} className="hover:text-teal-400 transition-colors">Contact</a></li>

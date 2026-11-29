@@ -11,6 +11,7 @@ import InternationalPatientsPage from './pages/InternationalPatientsPage';
 import AboutUsPage from './pages/AboutUsPage';
 import FAQsPage from './pages/FAQsPage';
 import FreeOpinionPage from './pages/FreeOpinionPage';
+import MedicalTourismGuidePage from './pages/MedicalTourismGuidePage';
 import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
 import SEOHead from './components/SEOHead';
@@ -134,6 +135,13 @@ export default function App() {
 
         {activePage === 'free-opinion' && (
           <FreeOpinionPage />
+        )}
+
+        {activePage === 'medical-tourism-india-guide' && (
+          <MedicalTourismGuidePage
+            setActivePage={handleSetActivePage}
+            setSelectedSpecialtyId={handleSetSelectedSpecialtyId}
+          />
         )}
 
         {activePage === 'contact' && (

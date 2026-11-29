@@ -39,6 +39,11 @@ export const PAGE_META = {
     description: "Send your medical reports for a 100% free, confidential opinion from our doctor team and hospital specialists within 48 hours.",
     canonical: getCanonicalUrl('free-opinion')
   },
+  'medical-tourism-india-guide': {
+    title: "Medical Tourism in India: Guide for International Patients",
+    description: "Explore medical tourism in India, treatment options, hospitals, costs and medical travel assistance for international patients.",
+    canonical: getCanonicalUrl('medical-tourism-india-guide')
+  },
   contact: {
     title: "Contact Aarogyatra Global Care | International Patient Support & Enquiry",
     description: "Send an enquiry to Aarogyatra Global Care for treatment options, hospital coordination, and medical travel guidance in India via WhatsApp, phone, or email.",
