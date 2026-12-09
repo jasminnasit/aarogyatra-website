@@ -5,7 +5,7 @@ import { getPathForRoute } from '../utils/routes';
 const blogPosts = [
   {
     id: 'medical-treatment-cost-india',
-    badge: 'BLOG 03 | MEDICAL TOURISM',
+    badge: 'MEDICAL TOURISM',
     title: 'Cost of Medical Treatment in India: What International Patients Should Know',
     description:
       'Understand medical treatment costs in India, what hospital estimates may include, extra expenses to plan for, and questions to ask before travelling.',
@@ -15,7 +15,7 @@ const blogPosts = [
   },
   {
     id: 'why-international-patients-choose-india',
-    badge: 'BLOG 02 | MEDICAL TOURISM',
+    badge: 'MEDICAL TOURISM',
     title: 'Why Do International Patients Choose India for Medical Treatment?',
     description:
       'Explore why international patients consider India for medical treatment, including specialist consultations, private hospitals, quality standards, cost planning and patient support.',
@@ -25,7 +25,7 @@ const blogPosts = [
   },
   {
     id: 'medical-tourism-india-guide',
-    badge: 'BLOG 01 | MEDICAL TOURISM',
+    badge: 'MEDICAL TOURISM',
     title: 'Medical Tourism in India: A Complete Guide for International Patients',
     description:
       'Explore medical tourism in India, treatment options, hospitals, costs and medical travel assistance for international patients.',
