@@ -12,6 +12,9 @@ import AboutUsPage from './pages/AboutUsPage';
 import FAQsPage from './pages/FAQsPage';
 import FreeOpinionPage from './pages/FreeOpinionPage';
 import MedicalTourismGuidePage from './pages/MedicalTourismGuidePage';
+import WhyChooseIndiaPage from './pages/WhyChooseIndiaPage';
+import MedicalTreatmentCostPage from './pages/MedicalTreatmentCostPage';
+import BlogPage from './pages/BlogPage';
 import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
 import SEOHead from './components/SEOHead';
@@ -137,8 +140,26 @@ export default function App() {
           <FreeOpinionPage />
         )}
 
+        {activePage === 'blog' && (
+          <BlogPage setActivePage={handleSetActivePage} />
+        )}
+
         {activePage === 'medical-tourism-india-guide' && (
           <MedicalTourismGuidePage
+            setActivePage={handleSetActivePage}
+            setSelectedSpecialtyId={handleSetSelectedSpecialtyId}
+          />
+        )}
+
+        {activePage === 'why-international-patients-choose-india' && (
+          <WhyChooseIndiaPage
+            setActivePage={handleSetActivePage}
+            setSelectedSpecialtyId={handleSetSelectedSpecialtyId}
+          />
+        )}
+
+        {activePage === 'medical-treatment-cost-india' && (
+          <MedicalTreatmentCostPage
             setActivePage={handleSetActivePage}
             setSelectedSpecialtyId={handleSetSelectedSpecialtyId}
           />

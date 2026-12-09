@@ -12,7 +12,7 @@ export default function Navbar({ activePage, setActivePage }) {
     { id: 'hospitals-packages', label: 'Hospitals & Packages' },
     { id: 'patient-journey', label: 'Your Journey' },
     { id: 'faqs', label: 'FAQs' },
-    { id: 'medical-tourism-india-guide', label: 'Blog' },
+    { id: 'blog', label: 'Blog' },
     { id: 'about-us', label: 'About Us' },
     { id: 'contact', label: 'Contact' },
   ];
@@ -63,13 +63,20 @@ export default function Navbar({ activePage, setActivePage }) {
           <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1 flex-nowrap">
             {navLinks.map((link) => {
               const href = link.id === 'how-it-works' ? '/#how-it-works-section' : getPathForRoute(link.id);
+              const isBlogActive =
+                link.id === 'blog' &&
+                (activePage === 'blog' ||
+                  activePage === 'medical-tourism-india-guide' ||
+                  activePage === 'why-international-patients-choose-india' ||
+                  activePage === 'medical-treatment-cost-india');
+              const isActive = activePage === link.id || isBlogActive;
               return (
                 <a
                   key={link.id}
                   href={href}
                   onClick={(e) => handleNavClick(e, link.id)}
                   className={`px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-all ${
-                    activePage === link.id
+                    isActive
                       ? 'text-teal-700 bg-teal-50 font-semibold'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
                   }`}

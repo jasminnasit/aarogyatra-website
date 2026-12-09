@@ -39,10 +39,25 @@ export const PAGE_META = {
     description: "Send your medical reports for a 100% free, confidential opinion from our doctor team and hospital specialists within 48 hours.",
     canonical: getCanonicalUrl('free-opinion')
   },
+  blog: {
+    title: "Blog & Patient Guides | Medical Travel in India - Aarogyatra Global Care",
+    description: "Read informative guides for international patients exploring medical treatment, private hospitals, quality standards and travel planning in India.",
+    canonical: getCanonicalUrl('blog')
+  },
   'medical-tourism-india-guide': {
     title: "Medical Tourism in India: Guide for International Patients",
     description: "Explore medical tourism in India, treatment options, hospitals, costs and medical travel assistance for international patients.",
     canonical: getCanonicalUrl('medical-tourism-india-guide')
+  },
+  'why-international-patients-choose-india': {
+    title: "Why International Patients Choose India for Medical Treatment",
+    description: "Explore why international patients consider India for medical treatment, including specialist consultations, private hospitals, quality standards, cost planning and patient support.",
+    canonical: getCanonicalUrl('why-international-patients-choose-india')
+  },
+  'medical-treatment-cost-india': {
+    title: "Cost of Medical Treatment in India: A Guide for International Patients",
+    description: "Understand medical treatment costs in India, what hospital estimates may include, extra expenses to plan for, and questions to ask before travelling.",
+    canonical: getCanonicalUrl('medical-treatment-cost-india')
   },
   contact: {
     title: "Contact Aarogyatra Global Care | International Patient Support & Enquiry",

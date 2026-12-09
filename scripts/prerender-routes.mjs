@@ -59,11 +59,32 @@ const routeEntries = [
     intro: 'Get a clear treatment recommendation and transparent cost estimate from our physician-founders with zero obligation.'
   },
   {
+    urlPath: '/blog/',
+    title: 'Blog & Patient Guides | Medical Travel in India - Aarogyatra Global Care',
+    description: 'Read informative guides for international patients exploring medical treatment, private hospitals, quality standards and travel planning in India.',
+    h1: 'Aarogyatra Global Care Blog',
+    intro: 'Informative guides for international patients exploring medical treatment, hospitals, quality standards and travel planning in India.'
+  },
+  {
     urlPath: '/medical-tourism-india-guide/',
     title: 'Medical Tourism in India: Guide for International Patients',
     description: 'Explore medical tourism in India, treatment options, hospitals, costs and medical travel assistance for international patients.',
     h1: 'Medical Tourism in India: A Complete Guide for International Patients',
     intro: 'An informative guide for patients exploring healthcare options in India'
+  },
+  {
+    urlPath: '/why-international-patients-choose-india-for-medical-treatment/',
+    title: 'Why International Patients Choose India for Medical Treatment',
+    description: 'Explore why international patients consider India for medical treatment, including specialist consultations, private hospitals, quality standards, cost planning and patient support.',
+    h1: 'Why Do International Patients Choose India for Medical Treatment?',
+    intro: 'Specialist consultations, private hospitals, quality standards, cost planning and international patient support'
+  },
+  {
+    urlPath: '/medical-treatment-cost-in-india-international-patients/',
+    title: 'Cost of Medical Treatment in India: A Guide for International Patients',
+    description: 'Understand medical treatment costs in India, what hospital estimates may include, extra expenses to plan for, and questions to ask before travelling.',
+    h1: 'Cost of Medical Treatment in India: What International Patients Should Know',
+    intro: 'What hospital estimates include, extra expenses to plan for, and questions to ask before travelling'
   },
   {
     urlPath: '/contact/',
