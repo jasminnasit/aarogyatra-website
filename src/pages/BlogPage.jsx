@@ -5,7 +5,7 @@ import { getPathForRoute } from '../utils/routes';
 const blogPosts = [
   {
     id: 'medical-treatment-cost-india',
-    badge: 'MEDICAL TOURISM',
+    badge: 'BLOG 03',
     title: 'Cost of Medical Treatment in India: What International Patients Should Know',
     description:
       'Understand medical treatment costs in India, what hospital estimates may include, extra expenses to plan for, and questions to ask before travelling.',
@@ -15,7 +15,7 @@ const blogPosts = [
   },
   {
     id: 'why-international-patients-choose-india',
-    badge: 'MEDICAL TOURISM',
+    badge: 'BLOG 02',
     title: 'Why Do International Patients Choose India for Medical Treatment?',
     description:
       'Explore why international patients consider India for medical treatment, including specialist consultations, private hospitals, quality standards, cost planning and patient support.',
@@ -25,7 +25,7 @@ const blogPosts = [
   },
   {
     id: 'medical-tourism-india-guide',
-    badge: 'MEDICAL TOURISM',
+    badge: 'BLOG 01',
     title: 'Medical Tourism in India: A Complete Guide for International Patients',
     description:
       'Explore medical tourism in India, treatment options, hospitals, costs and medical travel assistance for international patients.',
@@ -70,12 +70,12 @@ export default function BlogPage({ setActivePage }) {
               <a
                 href={getPathForRoute(post.id)}
                 onClick={(e) => handlePostClick(e, post.id)}
-                className="block aspect-[16/10] bg-slate-100 overflow-hidden border-b border-slate-200/80"
+                className="block aspect-[16/10] bg-white overflow-hidden border-b border-slate-200/80 p-2"
               >
                 <img
                   src={post.image}
                   alt={post.imageAlt}
-                  className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300"
+                  className="w-full h-full object-contain hover:scale-[1.02] transition-transform duration-300"
                   loading="lazy"
                 />
               </a>

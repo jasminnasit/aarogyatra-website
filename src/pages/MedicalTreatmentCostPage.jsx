@@ -68,7 +68,7 @@ export default function MedicalTreatmentCostPage({ setActivePage, setSelectedSpe
         <div className="max-w-5xl mx-auto text-center space-y-4">
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-300 bg-teal-950/80 px-3.5 py-1.5 rounded-full border border-teal-500/30">
             <BookOpen className="w-3.5 h-3.5" />
-            MEDICAL TOURISM
+            BLOG 03
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold font-outfit text-white leading-tight">
             Cost of Medical Treatment in India: What International Patients Should Know
@@ -420,7 +420,7 @@ export default function MedicalTreatmentCostPage({ setActivePage, setSelectedSpe
                 className="block p-4 rounded-2xl bg-slate-50 hover:bg-teal-50/70 border border-slate-200/80 hover:border-teal-200 transition-colors space-y-1.5 group"
               >
                 <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
-                  Patient Guide
+                  Blog 02
                 </span>
                 <p className="text-sm font-bold text-slate-900 group-hover:text-teal-800 leading-snug">
                   Why Do International Patients Choose India for Medical Treatment?
@@ -436,7 +436,7 @@ export default function MedicalTreatmentCostPage({ setActivePage, setSelectedSpe
                 className="block p-4 rounded-2xl bg-slate-50 hover:bg-teal-50/70 border border-slate-200/80 hover:border-teal-200 transition-colors space-y-1.5 group"
               >
                 <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
-                  Patient Guide
+                  Blog 01
                 </span>
                 <p className="text-sm font-bold text-slate-900 group-hover:text-teal-800 leading-snug">
                   Medical Tourism in India: A Complete Guide for International Patients
