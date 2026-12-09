@@ -79,8 +79,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.aarogyatraglobalcare.com/blog/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.aarogyatraglobalcare.com/medical-tourism-india-guide/</loc>
     <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aarogyatraglobalcare.com/why-international-patients-choose-india-for-medical-treatment/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aarogyatraglobalcare.com/medical-treatment-cost-in-india-international-patients/</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
