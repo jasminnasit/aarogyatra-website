@@ -8,6 +8,12 @@ export default defineConfig({
   base: '/', // Clean root paths for subpath SPA + prerendered GitHub Pages routes
   server: {
     port: 3000,
-    host: true
+    host: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:3001',
+        changeOrigin: true
+      }
+    }
   }
 });

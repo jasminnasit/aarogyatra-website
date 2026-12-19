@@ -15,6 +15,7 @@ import MedicalTourismGuidePage from './pages/MedicalTourismGuidePage';
 import WhyChooseIndiaPage from './pages/WhyChooseIndiaPage';
 import MedicalTreatmentCostPage from './pages/MedicalTreatmentCostPage';
 import BlogPage from './pages/BlogPage';
+import AdminPage from './pages/AdminPage';
 import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
 import SEOHead from './components/SEOHead';
@@ -83,6 +84,15 @@ export default function App() {
     setContactTreatment(treatmentTitle);
     navigateTo('contact');
   };
+
+  if (activePage === 'admin') {
+    return (
+      <>
+        <SEOHead page="admin" specialtyId={null} />
+        <AdminPage />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-teal-500 selection:text-white">

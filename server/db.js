@@ -1,0 +1,190 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { config } from './config.js';
+import { hashPassword } from './utils/security.js';
+
+const dbDir = path.dirname(config.dbPath);
+fs.mkdirSync(dbDir, { recursive: true });
+
+export const db = new DatabaseSync(config.dbPath);
+
+// Enable WAL mode & foreign keys for reliability and concurrent reads
+db.exec('PRAGMA journal_mode = WAL;');
+db.exec('PRAGMA foreign_keys = ON;');
+db.exec('PRAGMA busy_timeout = 5000;');
+
+export function initDatabase() {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS admin_users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      username TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      last_login_at TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS admin_sessions (
+      token_hash TEXT PRIMARY KEY,
+      user_id INTEGER NOT NULL,
+      ip_address TEXT,
+      user_agent TEXT,
+      created_at TEXT NOT NULL,
+      expires_at TEXT NOT NULL,
+      FOREIGN KEY (user_id) REFERENCES admin_users(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS visitor_sessions (
+      session_id TEXT PRIMARY KEY,
+      visitor_id TEXT NOT NULL,
+      ip_address TEXT,
+      country TEXT,
+      country_code TEXT,
+      region TEXT,
+      city TEXT,
+      timezone TEXT,
+      user_agent TEXT,
+      device_type TEXT,
+      browser TEXT,
+      os TEXT,
+      screen_size TEXT,
+      language TEXT,
+      referrer TEXT,
+      referrer_domain TEXT,
+      utm_source TEXT,
+      utm_medium TEXT,
+      utm_campaign TEXT,
+      utm_term TEXT,
+      utm_content TEXT,
+      landing_page TEXT,
+      last_page TEXT,
+      page_count INTEGER NOT NULL DEFAULT 0,
+      total_duration_sec INTEGER NOT NULL DEFAULT 0,
+      started_at TEXT NOT NULL,
+      last_seen_at TEXT NOT NULL,
+      is_bot INTEGER NOT NULL DEFAULT 0
+    );
+
+    CREATE TABLE IF NOT EXISTS page_views (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      session_id TEXT NOT NULL,
+      path TEXT NOT NULL,
+      title TEXT,
+      entered_at TEXT NOT NULL,
+      exited_at TEXT,
+      duration_sec INTEGER NOT NULL DEFAULT 0,
+      scroll_depth INTEGER NOT NULL DEFAULT 0,
+      referrer TEXT,
+      FOREIGN KEY (session_id) REFERENCES visitor_sessions(session_id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS events (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      session_id TEXT,
+      event_type TEXT NOT NULL,
+      event_label TEXT,
+      page_path TEXT,
+      destination TEXT,
+      metadata_json TEXT,
+      ip_address TEXT,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS leads (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      session_id TEXT,
+      form_type TEXT NOT NULL,
+      source_form TEXT,
+      name TEXT NOT NULL,
+      email TEXT,
+      phone_whatsapp TEXT,
+      country TEXT,
+      treatment_category TEXT,
+      preferred_contact_method TEXT,
+      language TEXT,
+      message TEXT,
+      files_json TEXT,
+      status TEXT NOT NULL DEFAULT 'New',
+      notes TEXT,
+      ip_address TEXT,
+      geo_country TEXT,
+      geo_city TEXT,
+      geo_region TEXT,
+      page_path TEXT,
+      landing_page TEXT,
+      referrer TEXT,
+      utm_source TEXT,
+      utm_medium TEXT,
+      utm_campaign TEXT,
+      device_type TEXT,
+      browser TEXT,
+      os TEXT,
+      time_on_site_sec INTEGER NOT NULL DEFAULT 0,
+      pages_viewed INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS audit_logs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      admin_username TEXT,
+      action TEXT NOT NULL,
+      ip_address TEXT,
+      details TEXT,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_sessions_started_at ON visitor_sessions(started_at);
+    CREATE INDEX IF NOT EXISTS idx_sessions_visitor_id ON visitor_sessions(visitor_id);
+    CREATE INDEX IF NOT EXISTS idx_sessions_ip ON visitor_sessions(ip_address);
+    CREATE INDEX IF NOT EXISTS idx_page_views_session ON page_views(session_id);
+    CREATE INDEX IF NOT EXISTS idx_page_views_path ON page_views(path);
+    CREATE INDEX IF NOT EXISTS idx_events_created_at ON events(created_at);
+    CREATE INDEX IF NOT EXISTS idx_events_type ON events(event_type);
+    CREATE INDEX IF NOT EXISTS idx_leads_created_at ON leads(created_at);
+    CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status);
+    CREATE INDEX IF NOT EXISTS idx_leads_session ON leads(session_id);
+  `);
+
+  // Clean up expired admin sessions on startup
+  db.prepare('DELETE FROM admin_sessions WHERE expires_at <= ?').run(new Date().toISOString());
+
+  // Seed or sync admin user ONLY if explicitly configured via env variables
+  const existingAdmin = db.prepare('SELECT id, username FROM admin_users LIMIT 1').get();
+  if (!existingAdmin) {
+    const hashFromEnv =
+      config.adminPasswordHash && config.adminPasswordHash.startsWith('scrypt:')
+        ? config.adminPasswordHash
+        : config.adminPassword
+          ? hashPassword(config.adminPassword)
+          : '';
+
+    if (hashFromEnv) {
+      db.prepare(
+        'INSERT INTO admin_users (username, password_hash, created_at) VALUES (?, ?, ?)'
+      ).run(config.adminUsername, hashFromEnv, new Date().toISOString());
+      console.log(`[auth] Initialized admin account "${config.adminUsername}" from environment.`);
+    } else {
+      console.warn(
+        '[auth] No admin user exists yet. Set ADMIN_USERNAME & ADMIN_PASSWORD_HASH (or run: npm run setup-admin) to enable /admin login.'
+      );
+    }
+  } else if (config.adminPasswordHash && config.adminPasswordHash.startsWith('scrypt:')) {
+    // Allow rotating admin credentials via env var on restart
+    db.prepare('UPDATE admin_users SET username = ?, password_hash = ? WHERE id = ?').run(
+      config.adminUsername,
+      config.adminPasswordHash,
+      existingAdmin.id
+    );
+  }
+}
+
+export function logAudit(adminUsername, action, ipAddress = '', details = '') {
+  try {
+    db.prepare(
+      'INSERT INTO audit_logs (admin_username, action, ip_address, details, created_at) VALUES (?, ?, ?, ?, ?)'
+    ).run(adminUsername || 'unknown', action, ipAddress || '', details || '', new Date().toISOString());
+  } catch (err) {
+    console.error('[audit] Failed to write audit log:', err.message);
+  }
+}

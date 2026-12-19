@@ -51,6 +51,7 @@ export default function EnquiryForm({
 
     try {
       await sendEmailNotification({
+        formType: 'Enquiry Form',
         subject: `New Contact Enquiry (${formData.treatmentCategory}) from ${formData.name}`,
         name: formData.name,
         country: formData.country,

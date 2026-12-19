@@ -1,0 +1,42 @@
+# Nginx reverse proxy config for GoDaddy VPS / DigitalOcean / Hostinger VPS
+# Copy to /etc/nginx/sites-available/aarogyatra and enable with symlink in sites-enabled.
+# Then run: sudo certbot --nginx -d aarogyatraglobalcare.com -d www.aarogyatraglobalcare.com
+
+server {
+    listen 80;
+    server_name aarogyatraglobalcare.com www.aarogyatraglobalcare.com;
+    return 301 https://www.aarogyatraglobalcare.com$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name aarogyatraglobalcare.com;
+
+    # Certbot populates these paths:
+    # ssl_certificate /etc/letsencrypt/live/aarogyatraglobalcare.com/fullchain.pem;
+    # ssl_certificate_key /etc/letsencrypt/live/aarogyatraglobalcare.com/privkey.pem;
+
+    return 301 https://www.aarogyatraglobalcare.com$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name www.aarogyatraglobalcare.com;
+
+    # Certbot populates these paths:
+    # ssl_certificate /etc/letsencrypt/live/aarogyatraglobalcare.com/fullchain.pem;
+    # ssl_certificate_key /etc/letsencrypt/live/aarogyatraglobalcare.com/privkey.pem;
+
+    client_max_body_size 10M;
+
+    location / {
+        proxy_pass http://127.0.0.1:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+}

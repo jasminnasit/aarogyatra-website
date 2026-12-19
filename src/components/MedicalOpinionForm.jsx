@@ -164,16 +164,21 @@ export default function MedicalOpinionForm({ compact = false }) {
 
     try {
       await sendEmailNotification({
+        formType: 'Free Medical Opinion',
         subject: `New Free Doctor Opinion Request from ${formData.fullName}`,
         fullName: formData.fullName,
         country: formData.country,
         whatsappNumber: formData.whatsappNumber,
-        email: formData.email || 'Not provided',
+        email: formData.email === 'Not provided' ? '' : (formData.email || ''),
         treatmentCategory: formData.treatmentCategory,
+        language: formData.language,
+        medicalCondition: formData.medicalCondition,
         primaryConcern: formData.primaryConcern || 'Not specified',
         preferredCity: formData.preferredCity,
         estimatedBudget: formData.estimatedBudget,
+        files: formData.files,
         filesUploaded: formData.files.length > 0 ? formData.files.join(', ') : 'None',
+        message: formData.medicalCondition || formData.additionalNotes || '',
         additionalNotes: formData.additionalNotes || 'None',
         sourceForm: 'Medical Opinion Form'
       });

@@ -1,7 +1,10 @@
+import { getTrackingContext } from '../utils/tracker';
+
 /**
  * Form Submission Service helper for sending form entries to:
- * 1. Google Sheets (VITE_GOOGLE_SHEET_URL)
- * 2. Email Services - Web3Forms or Formspree (VITE_WEB3FORMS_ACCESS_KEY / VITE_FORMSPREE_ENDPOINT)
+ * 1. First-party Node.js + SQLite Backend (/api/leads) — primary storage with IP, geo, duration & journey
+ * 2. Google Sheets (VITE_GOOGLE_SHEET_URL) — backup alert
+ * 3. Email Services - Formspree / Web3Forms (VITE_FORMSPREE_ENDPOINT / VITE_WEB3FORMS_ACCESS_KEY) — backup alert
  */
 
 export async function sendEmailNotification(payload) {
@@ -9,16 +12,50 @@ export async function sendEmailNotification(payload) {
   const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
   const web3formsAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
+  const tracking = getTrackingContext();
+  let backendSuccess = false;
   let sheetSuccess = false;
   let emailSuccess = false;
+  let leadId = null;
+  let lastError = null;
 
-  // 1. Submit to Google Sheets if configured
+  // 1. Primary: Submit to first-party backend API (stores in SQLite with full analytics metadata)
+  try {
+    const response = await fetch('/api/leads', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        ...payload,
+        ...tracking
+      })
+    });
+
+    if (response.ok) {
+      const data = await response.json().catch(() => ({}));
+      backendSuccess = true;
+      leadId = data.id || null;
+    } else {
+      const data = await response.json().catch(() => ({}));
+      lastError = new Error(data.error || 'Failed to save enquiry to server.');
+    }
+  } catch (err) {
+    console.warn('Backend /api/leads unavailable, falling back to configured external services:', err);
+    lastError = err;
+  }
+
+  // 2. Backup: Submit to Google Sheets if configured
   if (googleSheetUrl) {
     try {
       const formData = new URLSearchParams();
       Object.keys(payload).forEach((key) => {
         formData.append(key, typeof payload[key] === 'object' ? JSON.stringify(payload[key]) : payload[key]);
       });
+      formData.append('pagePath', tracking.pagePath || '');
+      formData.append('utmSource', tracking.utmSource || '');
+      formData.append('leadId', leadId ? String(leadId) : '');
       formData.append('timestamp', new Date().toISOString());
 
       await fetch(googleSheetUrl, {
@@ -32,10 +69,11 @@ export async function sendEmailNotification(payload) {
       sheetSuccess = true;
     } catch (err) {
       console.error('Google Sheet submission error:', err);
+      lastError = lastError || err;
     }
   }
 
-  // 2. Submit to Formspree if configured
+  // 3. Backup: Submit to Formspree if configured
   if (formspreeEndpoint) {
     try {
       const response = await fetch(formspreeEndpoint, {
@@ -44,7 +82,11 @@ export async function sendEmailNotification(payload) {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          ...payload,
+          leadId,
+          submittedFromPage: tracking.pagePath || ''
+        })
       });
 
       if (response.ok) {
@@ -55,11 +97,11 @@ export async function sendEmailNotification(payload) {
       }
     } catch (err) {
       console.error('Formspree submission error:', err);
-      if (!sheetSuccess) throw err;
+      lastError = lastError || err;
     }
   }
 
-  // 3. Submit to Web3Forms if configured
+  // 4. Backup: Submit to Web3Forms if configured
   if (web3formsAccessKey) {
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -73,7 +115,9 @@ export async function sendEmailNotification(payload) {
           to_email: 'connect@aarogyatraglobalcare.com',
           from_name: payload.name || payload.fullName || 'Aarogyatra Website Inquiry',
           subject: payload.subject || 'New Website Inquiry - Aarogyatra Global Care',
-          ...payload
+          ...payload,
+          leadId,
+          submittedFromPage: tracking.pagePath || ''
         })
       });
 
@@ -85,26 +129,20 @@ export async function sendEmailNotification(payload) {
       }
     } catch (err) {
       console.error('Web3Forms submission error:', err);
-      if (!sheetSuccess) throw err;
+      lastError = lastError || err;
     }
   }
 
-  // If at least one endpoint succeeded
-  if (sheetSuccess || emailSuccess) {
+  if (backendSuccess || sheetSuccess || emailSuccess) {
     return {
       success: true,
+      leadId,
+      backendSuccess,
+      sheetSuccess,
+      emailSuccess,
       message: 'Form submitted successfully!'
     };
   }
 
-  // 4. Fallback / Demo Mode when no endpoints are configured yet
-  console.log('[Form Submission Service] Payload (configure VITE_GOOGLE_SHEET_URL, VITE_WEB3FORMS_ACCESS_KEY, or VITE_FORMSPREE_ENDPOINT in .env):', payload);
-
-  await new Promise((resolve) => setTimeout(resolve, 800));
-
-  return {
-    success: true,
-    isDemoMode: true,
-    message: 'Form submitted successfully.'
-  };
+  throw lastError || new Error('Unable to submit form right now. Please try again or WhatsApp us.');
 }

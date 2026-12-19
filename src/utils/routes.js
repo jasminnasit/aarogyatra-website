@@ -15,7 +15,8 @@ export const ROUTE_PATHS = {
   contact: '/contact/',
   'privacy-policy': '/privacy-policy/',
   'terms-of-service': '/terms-of-service/',
-  'medical-disclaimer': '/medical-disclaimer/'
+  'medical-disclaimer': '/medical-disclaimer/',
+  admin: '/admin/'
 };
 
 export const SPECIALTY_PATHS = {

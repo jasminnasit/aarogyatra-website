@@ -6,7 +6,7 @@ const LEGAL_CONTENT = {
   'privacy-policy': {
     badge: 'Privacy & Data Protection',
     title: 'Privacy Policy',
-    updated: 'Last Updated: November 26, 2026',
+    updated: 'Last Updated: December 19, 2026',
     icon: ShieldCheck,
     intro:
       'Aarogyatra Global Care LLP ("Aarogyatra", "we", "our") respects your privacy and is committed to protecting personal information shared with us when exploring medical travel and hospital coordination in India.',
@@ -34,8 +34,8 @@ const LEGAL_CONTENT = {
       {
         heading: '4. Analytics, Cookies & Advertising Measurement',
         body: [
-          'Our website uses Google Analytics 4 (G-4CG38X4QY1), Google Tag Manager (GTM-KQX8J9LV), and Google Ads conversion measurement to understand website traffic and measure enquiries generated from our site (such as form submissions, WhatsApp clicks, and phone clicks).',
-          'We do not transmit sensitive medical diagnoses or uploaded clinical records to advertising platforms.'
+          'Our website uses first-party server analytics as well as Google Analytics 4 (G-4CG38X4QY1), Google Tag Manager (GTM-KQX8J9LV), and Google Ads conversion measurement to understand website traffic, protect against abuse, and measure enquiries generated from our site.',
+          'First-party analytics may record technical session data such as IP address, approximate city/region/country derived from IP, browser and device type, screen size, referring website or campaign parameters (UTM), pages visited, approximate time spent on pages, scroll depth, and clicks on WhatsApp, phone, or email links. We do not transmit sensitive medical diagnoses or uploaded clinical records to advertising platforms.'
         ]
       },
       {

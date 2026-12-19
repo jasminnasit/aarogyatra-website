@@ -1,38 +1,48 @@
-# Aarogyatra Global Care - Full Context & Clinical Directory
+# Aarogyatra Global Care LLP — Full Site Context & Answer Engine Reference
 
-## Organization Overview
-Aarogyatra Global Care is a doctor-founded healthcare travel facilitator based in Gujarat, India. The organization assists international patients from countries including the United Kingdom, United States, Canada, Kenya, Uganda, Tanzania, and the Middle East in accessing NABH and JCI accredited hospitals in India.
+## Organization Identity
+- **Legal Name**: Aarogyatra Global Care LLP
+- **LLPIN**: ACZ-7789
+- **Registered Office**: Modasa, Sabarkantha, Gujarat, India
+- **Primary Service Region**: Ahmedabad, Surat, and Vadodara, Gujarat, India (serving international patients worldwide)
+- **Website**: https://www.aarogyatraglobalcare.com/
+- **WhatsApp / Phone**: +91 74339 28339
+- **Email**: connect@aarogyatraglobalcare.com
+- **Role**: Medical travel facilitator (non-clinical coordination). All diagnoses, clinical opinions, treatments, surgeries, and hospital billing are provided independently by partner hospitals and their licensed physicians.
 
-## Key Medical Specialties & Procedures
+## Medical Specialties & Clean URLs
+1. **Cardiac Care** — https://www.aarogyatraglobalcare.com/cardiac-treatment-in-india/
+   Coronary artery bypass (CABG), angioplasty and stenting, valve replacement/repair, pacemaker care, and cardiovascular consultations.
+2. **Orthopaedics & Joint Replacement** — https://www.aarogyatraglobalcare.com/orthopaedic-treatment-in-india/
+   Total knee replacement, total hip replacement, spine surgery, arthroscopy, and trauma care.
+3. **Cancer Care (Oncology)** — https://www.aarogyatraglobalcare.com/cancer-treatment-in-india/
+   Surgical oncology, chemotherapy, radiation therapy, and multidisciplinary specialist coordination.
+4. **Kidney & Urology** — https://www.aarogyatraglobalcare.com/kidney-urology-treatment-in-india/
+   Kidney stone laser procedures, prostate surgery, nephrology, and urological care coordination.
+5. **General & Advanced Surgery** — https://www.aarogyatraglobalcare.com/general-surgery-in-india/
+   Laparoscopic hernia repair, gallbladder removal, gastrointestinal surgery, and minimally invasive procedures.
+6. **Dentistry** — https://www.aarogyatraglobalcare.com/dentistry-treatment-in-india/
+   Dental implants, crowns, root canal therapy, and restorative dental procedures.
+7. **Cosmetology & Aesthetics** — https://www.aarogyatraglobalcare.com/cosmetology-aesthetics-in-india/
+   Dermatology, aesthetic treatments, and reconstructive procedures.
 
-### 1. Cardiac Care & Cardiothoracic Surgery
-- Procedures: Coronary Artery Bypass Grafting (CABG), Coronary Angioplasty & Stenting, Valve Replacement (Aortic/Mitral), Pacemaker Implantation, Congenital Heart Defect Repairs.
-- Inclusions: Pre-op diagnostics, surgeon & anesthesiologist fees, ICU monitoring, FDA/CE approved implants, dedicated coordinator, airport transfers, 4-week follow-up.
-- Indications: Coronary artery disease, heart attack, arrhythmia, valvular heart disease, pediatric heart anomalies.
+## Published Patient Guides (Blog)
+- **Blog Hub**: https://www.aarogyatraglobalcare.com/blog/
+- **Blog 01 — Medical Tourism in India: A Complete Guide for International Patients**: https://www.aarogyatraglobalcare.com/medical-tourism-india-guide/
+  Covers Government of India 2025 medical-purpose arrival figures (507,244 arrivals), key specialities, how to choose a hospital, understanding treatment costs, journey planning, the role of a medical travel facilitator, and FAQs.
+- **Blog 02 — Why Do International Patients Choose India for Medical Treatment?**: https://www.aarogyatraglobalcare.com/why-international-patients-choose-india-for-medical-treatment/
+  Covers medical specialities, pre-travel online specialist consultations (noting preliminary plans may be revised after in-person assessment), NABH and JCI quality standards (explaining they do not guarantee outcomes), cost variability, and international patient support.
+- **Blog 03 — Cost of Medical Treatment in India: What International Patients Should Know**: https://www.aarogyatraglobalcare.com/medical-treatment-cost-in-india-international-patients/
+  Covers what hospital treatment estimates may include, outside expenses (flights, stay, meals, companion, visa, contingency), why final bills can differ from initial estimates, a 7-question quote comparison checklist, pre-travel budget categories, and insurance/payment questions.
 
-### 2. Orthopedics & Joint Replacement
-- Procedures: Total Knee Replacement (TKR), Total Hip Replacement (THR), Revision Joint Replacement, Spinal Fusion & Discectomy, Arthroscopy (ACL/Meniscus/Rotator Cuff), Complex Trauma Fixation.
-- Inclusions: US-FDA approved joint prostheses, post-operative physiotherapy, private room accommodation, coordinator assistance, 4-week follow-up.
+## Core Frequently Asked Questions
+- **How can international patients explore treatment in India?** Contact Aarogyatra Global Care with details of the treatment being explored to coordinate enquiries with relevant accredited hospitals.
+- **Are preliminary plans and estimates final?** No. A preliminary treatment plan and written estimate are based on initial records and may change after in-person examination or additional investigations.
+- **What do NABH and JCI mean?** NABH (National Accreditation Board for Hospitals & Healthcare Providers) and JCI (Joint Commission International) are healthcare accreditation programmes covering quality and patient safety standards. Accreditation does not guarantee a particular clinical outcome.
+- **How do I share medical reports securely?** Contact the Aarogyatra team first for guidance on the secure sharing channel. Do not upload sensitive medical records into a standard public contact form.
+- **Are flights and accommodation included in hospital estimates?** Typically separate; confirm in writing what is included in any hospital estimate or coordination arrangement.
 
-### 3. Oncology & Cancer Care
-- Procedures: Multidisciplinary tumor board assessment, surgical oncology, targeted chemotherapy, Intensity-Modulated Radiation Therapy (IMRT), immunotherapy, bone marrow transplantation.
-- Inclusions: Comprehensive pathology & PET-CT reviews, clinical oncology administration, onco-nutrition, 4-week follow-up.
-
-### 4. Kidney & Urology
-- Procedures: Laser lithotripsy for kidney stones, TURP for benign prostatic hyperplasia, laparoscopic nephrectomy, dialysis planning, reconstructive urology.
-- Inclusions: Nephrology evaluation, surgical team, medication, post-procedure recovery support.
-
-### 5. General & Advanced Laparoscopic Surgery
-- Procedures: Minimally invasive laparoscopic hernia repair, cholecystectomy (gallbladder), appendectomy, gastrointestinal surgeries.
-
-## Patient Journey & Logistics
-1. Medical Report Submission: Encrypted and confidential report review by doctor-founders within 48 hours.
-2. Treatment Plan & Quote: Transparent, all-inclusive hospital quotes with 60–80% savings compared to Western private healthcare.
-3. Travel Logistics: Indian e-Medical Visa facilitation, medical attendant visas, flight coordination, airport pickup in Ahmedabad/Surat/Vadodara.
-4. Hospital Care: Private room, personalized dietary arrangements, dedicated bilingual coordinator present at appointments.
-5. Aftercare: 4-week post-discharge WhatsApp check-ins and remote physician coordination.
-
-## Official Contact Channels
-- Website: https://www.aarogyatraglobalcare.com
-- WhatsApp: +91 74339 28339
-- Email: care@aarogyatraglobalcare.com
+## Legal & Policies
+- Privacy Policy: https://www.aarogyatraglobalcare.com/privacy-policy/
+- Terms of Service: https://www.aarogyatraglobalcare.com/terms-of-service/
+- Medical Disclaimer: https://www.aarogyatraglobalcare.com/medical-disclaimer/
