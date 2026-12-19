@@ -11,6 +11,7 @@ import leadsRoutes from './routes/leads.js';
 import adminRoutes from './routes/admin.js';
 import { renderSeoHtml } from './utils/seoRenderer.js';
 import { getSeoForPath } from '../src/utils/seoData.js';
+import { ROUTE_PATHS, SPECIALTY_PATHS } from '../src/utils/routes.js';
 
 await initDatabase();
 
@@ -112,6 +113,41 @@ if (fs.existsSync(config.distDir)) {
 // Unknown API endpoints return clean JSON 404
 app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'API endpoint not found.' });
+});
+
+// Server-side 301 redirects for legacy ?page=... query-string URLs (consolidates SEO authority in GSC)
+const LEGACY_PAGE_ALIASES = {
+  'your-journey': 'patient-journey',
+  privacy: 'privacy-policy',
+  terms: 'terms-of-service',
+  disclaimer: 'medical-disclaimer'
+};
+
+app.get('/', (req, res, next) => {
+  const rawPage = typeof req.query.page === 'string' ? req.query.page.trim() : '';
+  if (!rawPage) return next();
+
+  const mappedPage = LEGACY_PAGE_ALIASES[rawPage] || rawPage;
+  let targetPath = null;
+
+  if (mappedPage === 'specialty-detail') {
+    const specialtyId = typeof req.query.id === 'string' ? req.query.id.trim() : 'cardiac-care';
+    targetPath = SPECIALTY_PATHS[specialtyId] || SPECIALTY_PATHS['cardiac-care'];
+  } else if (ROUTE_PATHS[mappedPage] && mappedPage !== 'admin') {
+    targetPath = ROUTE_PATHS[mappedPage];
+  } else {
+    targetPath = '/';
+  }
+
+  // Preserve unrelated tracking params like utm_source if present
+  const remaining = new URLSearchParams();
+  for (const [k, v] of Object.entries(req.query)) {
+    if (k !== 'page' && k !== 'id' && typeof v === 'string') {
+      remaining.set(k, v);
+    }
+  }
+  const qs = remaining.toString();
+  return res.redirect(301, qs ? `${targetPath}?${qs}` : targetPath);
 });
 
 // SPA routes with per-route SEO/AEO/GEO HTML & true HTTP 200 status codes
