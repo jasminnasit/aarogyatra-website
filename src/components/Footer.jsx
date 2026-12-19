@@ -31,6 +31,8 @@ export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
               <img 
                 src="/logo.jpg" 
                 alt="Aarogyatra Global Care Logo" 
+                width="56"
+                height="56"
                 className="h-14 w-auto object-contain rounded-xl bg-white p-1 shadow-md" 
               />
               <div>
@@ -52,7 +54,7 @@ export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
                 href={primaryWhatsapp} 
                 target="_blank" 
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-sm font-medium transition-colors"
               >
                 <MessageCircle className="w-4 h-4 fill-white/20" />
                 <span>Chat on WhatsApp</span>
@@ -127,12 +129,12 @@ export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <div>
+                <div className="space-y-1">
                   <div>
-                    <a href="tel:+917433928339" className="hover:text-teal-400 transition-colors">+91 74339 28339</a>
+                    <a href="tel:+917433928339" className="inline-block py-1 hover:text-teal-400 transition-colors">+91 74339 28339</a>
                   </div>
-                  <div className="text-xs text-slate-400">
-                    <a href="tel:+918169387848" className="hover:text-teal-400 transition-colors">+91 81693 87848</a>
+                  <div className="text-xs text-slate-300">
+                    <a href="tel:+918169387848" className="inline-block py-1.5 hover:text-teal-400 transition-colors">+91 81693 87848</a>
                   </div>
                 </div>
               </li>

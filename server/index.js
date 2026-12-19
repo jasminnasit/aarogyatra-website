@@ -44,6 +44,11 @@ app.use(
       }
     },
     frameguard: { action: 'sameorigin' },
+    strictTransportSecurity: {
+      maxAge: 31536000,
+      includeSubDomains: true,
+      preload: true
+    },
     crossOriginEmbedderPolicy: false,
     crossOriginResourcePolicy: { policy: 'cross-origin' }
   })
@@ -100,7 +105,7 @@ if (fs.existsSync(config.distDir)) {
   app.use(
     express.static(config.distDir, {
       index: false,
-      maxAge: '7d',
+      maxAge: '30d',
       setHeaders: (res, filePath) => {
         if (filePath.endsWith('sitemap.xml') || filePath.endsWith('robots.txt') || filePath.endsWith('llms.txt') || filePath.endsWith('llms-full.txt')) {
           res.setHeader('Cache-Control', 'public, max-age=3600');

@@ -109,7 +109,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                   href={primaryWhatsapp}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full sm:w-auto px-8 py-4 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base rounded-2xl shadow-lg shadow-emerald-500/25 transition-all active:scale-95 flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-8 py-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base rounded-2xl shadow-lg shadow-emerald-700/25 transition-all active:scale-95 flex items-center justify-center gap-2"
                 >
                   <MessageCircle className="w-5 h-5 fill-white/20" />
                   <span>Talk to Our Patient Support Team</span>
@@ -119,7 +119,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
               {/* Founder Doctors Badge */}
               <div className="pt-4 flex items-center justify-center lg:justify-start gap-4 text-xs text-slate-600">
                 <div className="flex -space-x-2">
-                  <div className="w-9 h-9 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center ring-2 ring-white text-[10px]">
+                  <div className="w-9 h-9 rounded-full bg-teal-700 text-white font-bold flex items-center justify-center ring-2 ring-white text-[10px]">
                     DR
                   </div>
                   <div className="w-9 h-9 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center ring-2 ring-white text-[10px]">
@@ -142,10 +142,10 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                   
                   <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-teal-600">Aarogyatra Promise</span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-teal-700">Aarogyatra Promise</span>
                       <h2 className="text-xl font-bold text-slate-900 font-outfit">Healthcare Travel You Can Trust</h2>
                     </div>
-                    <span className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+                    <span className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
                       <ShieldCheck className="w-6 h-6" />
                     </span>
                   </div>
@@ -196,7 +196,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
       {/* HOW IT WORKS (4 STEPS) */}
       <section id="how-it-works-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-teal-600 bg-teal-50 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
             Seamless Patient Journey
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-outfit mt-3">
@@ -217,10 +217,10 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-3xl font-black text-slate-200 font-outfit group-hover:text-teal-600 transition-colors">
+                    <span className="text-3xl font-black text-slate-500 font-outfit group-hover:text-teal-700 transition-colors">
                       {step.num}
                     </span>
-                    <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition-all">
+                    <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center group-hover:bg-teal-700 group-hover:text-white transition-all">
                       <Icon className="w-6 h-6 stroke-[2]" />
                     </div>
                   </div>
@@ -272,7 +272,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-600 bg-teal-50 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
               Specialised Medical Care
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-outfit mt-2">
@@ -353,7 +353,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
               href={primaryWhatsapp}
               target="_blank"
               rel="noreferrer"
-              className="w-full sm:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4 fill-white/20" />
               <span>Ask on WhatsApp</span>
@@ -423,7 +423,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           <div className="lg:col-span-8 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-600 bg-teal-50 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
               Leadership & Values
             </span>
             <h2 className="text-3xl font-extrabold text-slate-900 font-outfit">
@@ -492,7 +492,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                 href={primaryWhatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full sm:w-auto px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm rounded-2xl shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm rounded-2xl shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4 fill-white/20" />
                 <span>WhatsApp Us Direct</span>

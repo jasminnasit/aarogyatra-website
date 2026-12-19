@@ -37,9 +37,9 @@ export default function TrustStrip() {
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-outfit font-semibold text-sm text-slate-100 tracking-tight">
+                  <p className="font-outfit font-semibold text-sm text-slate-100 tracking-tight">
                     {item.title}
-                  </h4>
+                  </p>
                   <p className="text-xs text-slate-400 mt-0.5 leading-snug">
                     {item.subtitle}
                   </p>

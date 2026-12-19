@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Tag Manager -->
+    <!-- Google Tag Manager (loads GA4 G-4CG38X4QY1 without duplicate gtag.js fetch) -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -11,40 +11,31 @@
     })(window,document,'script','dataLayer','GTM-KQX8J9LV');</script>
     <!-- End Google Tag Manager -->
 
-    <!-- Google tag (gtag.js) - Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4CG38X4QY1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
 
-      gtag('config', 'G-4CG38X4QY1', {
-        send_page_view: false
-      });
-
-      // Track WhatsApp and Phone Call Inquiries (GTM dataLayer + GA4)
+      // Track WhatsApp and Phone Call Inquiries (GTM dataLayer)
       document.addEventListener('click', function(e) {
         var target = e.target.closest('a');
         if (!target || !target.href) return;
         var label = target.innerText ? target.innerText.trim() : '';
         if (target.href.includes('wa.me')) {
-          var waParams = {
+          window.dataLayer.push({
+            event: 'whatsapp_click',
             event_category: 'conversion',
             event_label: label || 'WhatsApp Chat',
             click_location: window.location.pathname,
             destination: target.href
-          };
-          window.dataLayer.push(Object.assign({ event: 'whatsapp_click' }, waParams));
-          gtag('event', 'whatsapp_click', waParams);
+          });
         } else if (target.href.startsWith('tel:')) {
-          var telParams = {
+          window.dataLayer.push({
+            event: 'phone_click',
             event_category: 'conversion',
             event_label: label || 'Phone Call',
             click_location: window.location.pathname,
             destination: target.href
-          };
-          window.dataLayer.push(Object.assign({ event: 'phone_click' }, telParams));
-          gtag('event', 'phone_click', telParams);
+          });
         }
       });
     </script>
@@ -58,12 +49,7 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="theme-color" content="#0d9488" />
 
-    <!-- Security & Referrer Meta Tags -->
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:; img-src 'self' https: data: blob:;" />
-    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <!-- Security & Referrer Meta Tags (CSP & X-Frame-Options are sent as HTTP headers by Express) -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <!-- Canonical URL -->
@@ -109,10 +95,11 @@
     <meta name="twitter:description" content="Aarogyatra Global Care helps international patients explore treatment options in India, coordinate hospital communication, treatment estimates, and travel arrangements." />
     <meta name="twitter:image" content="https://www.aarogyatraglobalcare.com/logo.png" />
 
-    <!-- Resource Hints & Google Fonts -->
+    <!-- Resource Hints & Non-Blocking Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
     <!-- Structured Data (JSON-LD): MedicalOrganization & MedicalBusiness -->
     <script type="application/ld+json">

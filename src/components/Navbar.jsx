@@ -47,6 +47,8 @@ export default function Navbar({ activePage, setActivePage }) {
             <img 
               src="/logo.jpg" 
               alt="Aarogyatra Global Care Logo" 
+              width="48"
+              height="48"
               className="h-10 xl:h-12 w-auto object-contain rounded-lg shadow-xs group-hover:scale-105 transition-transform bg-white p-0.5" 
             />
             <div className="flex flex-col justify-center">
@@ -92,7 +94,7 @@ export default function Navbar({ activePage, setActivePage }) {
             <a
               href={getPathForRoute('free-opinion')}
               onClick={(e) => handleNavClick(e, 'free-opinion')}
-              className="relative inline-flex items-center justify-center px-4 xl:px-5 py-2 text-xs xl:text-sm font-semibold text-white whitespace-nowrap transition-all bg-gradient-to-r from-teal-600 to-teal-700 rounded-xl shadow-md hover:from-teal-700 hover:to-teal-800 hover:shadow-lg hover:shadow-teal-600/25 active:scale-95"
+              className="relative inline-flex items-center justify-center px-4 xl:px-5 py-2 text-xs xl:text-sm font-semibold text-white whitespace-nowrap transition-all bg-gradient-to-r from-teal-700 to-teal-800 rounded-xl shadow-md hover:from-teal-800 hover:to-teal-900 hover:shadow-lg hover:shadow-teal-700/25 active:scale-95"
             >
               Get Free Medical Opinion
             </a>
@@ -103,7 +105,7 @@ export default function Navbar({ activePage, setActivePage }) {
             <a
               href={getPathForRoute('free-opinion')}
               onClick={(e) => handleNavClick(e, 'free-opinion')}
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-teal-600 rounded-lg shadow-xs whitespace-nowrap"
+              className="px-3 py-1.5 text-xs font-semibold text-white bg-teal-700 rounded-lg shadow-xs whitespace-nowrap"
             >
               Free Opinion
             </a>
@@ -144,7 +146,7 @@ export default function Navbar({ activePage, setActivePage }) {
             <a
               href={getPathForRoute('free-opinion')}
               onClick={(e) => handleNavClick(e, 'free-opinion')}
-              className="block w-full text-center py-3 text-base font-semibold text-white bg-teal-600 rounded-xl shadow-md"
+              className="block w-full text-center py-3 text-base font-semibold text-white bg-teal-700 rounded-xl shadow-md"
             >
               Get a Free Medical Opinion
             </a>
