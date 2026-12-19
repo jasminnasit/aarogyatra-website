@@ -2,186 +2,342 @@ import express from 'express';
 import { dbAll, dbGet, dbRun, logAudit } from '../db.js';
 import { requireAuth } from '../middleware/auth.js';
 import { cleanText, escapeCsvCell, getClientIp } from '../utils/security.js';
+import { buildAnalyticsPdfBuffer } from '../utils/pdfReport.js';
 
 const router = express.Router();
 
 router.use(requireAuth);
 
 const VALID_STATUSES = ['New', 'Contacted', 'In Review', 'Quoted', 'Closed', 'Spam'];
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-function getSinceIso(daysParam) {
-  if (!daysParam || daysParam === 'all') return null;
+function resolveDateRange(query = {}) {
+  const daysParam = String(query.days || query.preset || '30').trim().toLowerCase();
+  const rawStart = typeof query.startDate === 'string' ? query.startDate.trim() : '';
+  const rawEnd = typeof query.endDate === 'string' ? query.endDate.trim() : '';
+
+  if (daysParam === 'all') {
+    return {
+      sinceIso: null,
+      untilIso: null,
+      label: 'All Time',
+      fileSlug: 'all-time'
+    };
+  }
+
+  if (daysParam === 'custom' || (rawStart && rawEnd)) {
+    if (!DATE_RE.test(rawStart) || !DATE_RE.test(rawEnd)) {
+      return { error: 'Please select valid start and end dates (YYYY-MM-DD).' };
+    }
+    const startMs = Date.parse(`${rawStart}T00:00:00.000Z`);
+    const endMs = Date.parse(`${rawEnd}T23:59:59.999Z`);
+    if (Number.isNaN(startMs) || Number.isNaN(endMs)) {
+      return { error: 'Invalid date range.' };
+    }
+    if (startMs > endMs) {
+      return { error: 'Start date must be before or equal to end date.' };
+    }
+    return {
+      sinceIso: new Date(startMs).toISOString(),
+      untilIso: new Date(endMs).toISOString(),
+      label: `${rawStart} to ${rawEnd}`,
+      fileSlug: `${rawStart}_to_${rawEnd}`
+    };
+  }
+
   const days = Math.max(1, Math.min(365, Number(daysParam) || 30));
-  return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+  const untilDate = new Date();
+  const sinceDate = new Date(untilDate.getTime() - days * 24 * 60 * 60 * 1000);
+  const startLabel = sinceDate.toISOString().slice(0, 10);
+  const endLabel = untilDate.toISOString().slice(0, 10);
+  return {
+    sinceIso: sinceDate.toISOString(),
+    untilIso: null,
+    label: `Last ${days} Days (${startLabel} to ${endLabel})`,
+    fileSlug: `last-${days}-days-${endLabel}`
+  };
+}
+
+function buildRangeClause(column, range) {
+  const parts = [];
+  const args = [];
+  if (range.sinceIso) {
+    parts.push(`${column} >= ?`);
+    args.push(range.sinceIso);
+  }
+  if (range.untilIso) {
+    parts.push(`${column} <= ?`);
+    args.push(range.untilIso);
+  }
+  return {
+    andSql: parts.length > 0 ? `AND ${parts.join(' AND ')}` : '',
+    whereSql: parts.length > 0 ? `WHERE ${parts.join(' AND ')}` : '',
+    args
+  };
+}
+
+async function fetchAnalyticsBundle(range, hideBots) {
+  const botClause = hideBots ? 'AND is_bot = 0' : '';
+  const sessRange = buildRangeClause('started_at', range);
+  const pvRange = buildRangeClause('pv.entered_at', range);
+  const leadRange = buildRangeClause('created_at', range);
+  const evRange = buildRangeClause('created_at', range);
+
+  const [
+    kpiSessions,
+    kpiLeads,
+    kpiNewLeads,
+    whatsappClicks,
+    phoneClicks,
+    emailClicks,
+    dailySessions,
+    dailyLeads,
+    topPages,
+    topCountries,
+    topCities,
+    topSources,
+    devices,
+    browsers,
+    recentLeads
+  ] = await Promise.all([
+    dbGet(
+      `SELECT
+         COUNT(*) AS total_sessions,
+         COUNT(DISTINCT visitor_id) AS unique_visitors,
+         COALESCE(AVG(NULLIF(total_duration_sec, 0)), 0) AS avg_session_duration_sec,
+         COALESCE(SUM(page_count), 0) AS total_pageviews
+       FROM visitor_sessions
+       WHERE 1=1 ${botClause} ${sessRange.andSql}`,
+      sessRange.args
+    ),
+    dbGet(`SELECT COUNT(*) AS total_leads FROM leads ${leadRange.whereSql}`, leadRange.args),
+    dbGet(
+      `SELECT COUNT(*) AS new_leads FROM leads WHERE status = 'New' ${leadRange.andSql}`,
+      leadRange.args
+    ),
+    dbGet(`SELECT COUNT(*) AS count FROM events WHERE event_type = 'whatsapp_click' ${evRange.andSql}`, evRange.args),
+    dbGet(`SELECT COUNT(*) AS count FROM events WHERE event_type = 'phone_click' ${evRange.andSql}`, evRange.args),
+    dbGet(`SELECT COUNT(*) AS count FROM events WHERE event_type = 'email_click' ${evRange.andSql}`, evRange.args),
+    dbAll(
+      `SELECT substr(started_at, 1, 10) AS day, COUNT(*) AS sessions, COUNT(DISTINCT visitor_id) AS visitors
+       FROM visitor_sessions
+       WHERE 1=1 ${botClause} ${sessRange.andSql}
+       GROUP BY day
+       ORDER BY day ASC`,
+      sessRange.args
+    ),
+    dbAll(
+      `SELECT substr(created_at, 1, 10) AS day, COUNT(*) AS leads
+       FROM leads
+       ${leadRange.whereSql}
+       GROUP BY day
+       ORDER BY day ASC`,
+      leadRange.args
+    ),
+    dbAll(
+      `SELECT
+         pv.path,
+         COUNT(*) AS views,
+         COUNT(DISTINCT pv.session_id) AS unique_sessions,
+         ROUND(COALESCE(AVG(NULLIF(pv.duration_sec, 0)), 0), 1) AS avg_duration_sec,
+         ROUND(COALESCE(AVG(NULLIF(pv.scroll_depth, 0)), 0), 0) AS avg_scroll_depth
+       FROM page_views pv
+       JOIN visitor_sessions vs ON vs.session_id = pv.session_id
+       WHERE 1=1 ${hideBots ? 'AND vs.is_bot = 0' : ''} ${pvRange.andSql}
+       GROUP BY pv.path
+       ORDER BY views DESC
+       LIMIT 20`,
+      pvRange.args
+    ),
+    dbAll(
+      `SELECT
+         COALESCE(NULLIF(country, ''), 'Unknown') AS country,
+         country_code,
+         COUNT(*) AS sessions,
+         COUNT(DISTINCT visitor_id) AS visitors
+       FROM visitor_sessions
+       WHERE 1=1 ${botClause} ${sessRange.andSql}
+       GROUP BY country, country_code
+       ORDER BY sessions DESC
+       LIMIT 15`,
+      sessRange.args
+    ),
+    dbAll(
+      `SELECT
+         COALESCE(NULLIF(city, ''), 'Unknown') AS city,
+         COALESCE(region, '') AS region,
+         COALESCE(NULLIF(country, ''), 'Unknown') AS country,
+         COUNT(*) AS sessions
+       FROM visitor_sessions
+       WHERE 1=1 ${botClause} ${sessRange.andSql}
+       GROUP BY city, region, country
+       ORDER BY sessions DESC
+       LIMIT 15`,
+      sessRange.args
+    ),
+    dbAll(
+      `SELECT
+         CASE
+           WHEN COALESCE(utm_source, '') != '' THEN utm_source || COALESCE(' / ' || NULLIF(utm_medium, ''), '')
+           WHEN COALESCE(referrer_domain, '') != '' THEN referrer_domain
+           ELSE 'Direct / Bookmark'
+         END AS source,
+         COUNT(*) AS sessions
+       FROM visitor_sessions
+       WHERE 1=1 ${botClause} ${sessRange.andSql}
+       GROUP BY source
+       ORDER BY sessions DESC
+       LIMIT 15`,
+      sessRange.args
+    ),
+    dbAll(
+      `SELECT COALESCE(NULLIF(device_type, ''), 'unknown') AS device, COUNT(*) AS sessions
+       FROM visitor_sessions
+       WHERE 1=1 ${botClause} ${sessRange.andSql}
+       GROUP BY device
+       ORDER BY sessions DESC`,
+      sessRange.args
+    ),
+    dbAll(
+      `SELECT COALESCE(NULLIF(browser, ''), 'Unknown') AS browser, COUNT(*) AS sessions
+       FROM visitor_sessions
+       WHERE 1=1 ${botClause} ${sessRange.andSql}
+       GROUP BY browser
+       ORDER BY sessions DESC
+       LIMIT 8`,
+      sessRange.args
+    ),
+    dbAll(
+      `SELECT id, name, country, treatment_category, form_type, status, ip_address, geo_country, geo_city, time_on_site_sec, created_at
+       FROM leads
+       ${leadRange.whereSql}
+       ORDER BY created_at DESC
+       LIMIT 6`,
+      leadRange.args
+    )
+  ]);
+
+  const totalSessions = Number(kpiSessions?.total_sessions || 0);
+  const totalLeads = Number(kpiLeads?.total_leads || 0);
+  const conversionRate = totalSessions > 0 ? Number(((totalLeads / totalSessions) * 100).toFixed(2)) : 0;
+
+  const dayMap = new Map();
+  for (const row of dailySessions) {
+    dayMap.set(row.day, { day: row.day, sessions: row.sessions, visitors: row.visitors, leads: 0 });
+  }
+  for (const row of dailyLeads) {
+    const existing = dayMap.get(row.day) || { day: row.day, sessions: 0, visitors: 0, leads: 0 };
+    existing.leads = row.leads;
+    dayMap.set(row.day, existing);
+  }
+  const timeseries = Array.from(dayMap.values()).sort((a, b) => a.day.localeCompare(b.day));
+
+  return {
+    kpis: {
+      uniqueVisitors: Number(kpiSessions?.unique_visitors || 0),
+      totalSessions,
+      totalPageviews: Number(kpiSessions?.total_pageviews || 0),
+      avgSessionDurationSec: Math.round(Number(kpiSessions?.avg_session_duration_sec || 0)),
+      totalLeads,
+      newLeads: Number(kpiNewLeads?.new_leads || 0),
+      whatsappClicks: Number(whatsappClicks?.count || 0),
+      phoneClicks: Number(phoneClicks?.count || 0),
+      emailClicks: Number(emailClicks?.count || 0),
+      conversionRate
+    },
+    timeseries,
+    topPages,
+    topCountries,
+    topCities,
+    topSources,
+    devices,
+    browsers,
+    recentLeads
+  };
 }
 
 router.get('/overview', async (req, res) => {
   try {
-    const sinceIso = getSinceIso(req.query.days || '30');
+    const range = resolveDateRange(req.query);
+    if (range.error) return res.status(400).json({ error: range.error });
     const hideBots = req.query.hideBots !== 'false';
-    const botClause = hideBots ? 'AND is_bot = 0' : '';
-    const dateFilter = sinceIso ? 'AND started_at >= ?' : '';
-    const dateArgs = sinceIso ? [sinceIso] : [];
-
-    const pvDateFilter = sinceIso ? 'AND pv.entered_at >= ?' : '';
-    const leadDateFilter = sinceIso ? 'WHERE created_at >= ?' : '';
-    const evDateFilter = sinceIso ? 'AND created_at >= ?' : '';
-
-    const [
-      kpiSessions,
-      kpiLeads,
-      kpiNewLeads,
-      whatsappClicks,
-      phoneClicks,
-      dailySessions,
-      dailyLeads,
-      topPages,
-      topCountries,
-      topSources,
-      devices,
-      browsers,
-      recentLeads
-    ] = await Promise.all([
-      dbGet(
-        `SELECT
-           COUNT(*) AS total_sessions,
-           COUNT(DISTINCT visitor_id) AS unique_visitors,
-           COALESCE(AVG(NULLIF(total_duration_sec, 0)), 0) AS avg_session_duration_sec,
-           COALESCE(SUM(page_count), 0) AS total_pageviews
-         FROM visitor_sessions
-         WHERE 1=1 ${botClause} ${dateFilter}`,
-        dateArgs
-      ),
-      dbGet(`SELECT COUNT(*) AS total_leads FROM leads ${leadDateFilter}`, dateArgs),
-      dbGet(
-        `SELECT COUNT(*) AS new_leads FROM leads WHERE status = 'New' ${sinceIso ? 'AND created_at >= ?' : ''}`,
-        dateArgs
-      ),
-      dbGet(`SELECT COUNT(*) AS count FROM events WHERE event_type = 'whatsapp_click' ${evDateFilter}`, dateArgs),
-      dbGet(`SELECT COUNT(*) AS count FROM events WHERE event_type = 'phone_click' ${evDateFilter}`, dateArgs),
-      dbAll(
-        `SELECT substr(started_at, 1, 10) AS day, COUNT(*) AS sessions, COUNT(DISTINCT visitor_id) AS visitors
-         FROM visitor_sessions
-         WHERE 1=1 ${botClause} ${dateFilter}
-         GROUP BY day
-         ORDER BY day ASC`,
-        dateArgs
-      ),
-      dbAll(
-        `SELECT substr(created_at, 1, 10) AS day, COUNT(*) AS leads
-         FROM leads
-         ${leadDateFilter}
-         GROUP BY day
-         ORDER BY day ASC`,
-        dateArgs
-      ),
-      dbAll(
-        `SELECT
-           pv.path,
-           COUNT(*) AS views,
-           COUNT(DISTINCT pv.session_id) AS unique_sessions,
-           ROUND(COALESCE(AVG(NULLIF(pv.duration_sec, 0)), 0), 1) AS avg_duration_sec,
-           ROUND(COALESCE(AVG(NULLIF(pv.scroll_depth, 0)), 0), 0) AS avg_scroll_depth
-         FROM page_views pv
-         JOIN visitor_sessions vs ON vs.session_id = pv.session_id
-         WHERE 1=1 ${hideBots ? 'AND vs.is_bot = 0' : ''} ${pvDateFilter}
-         GROUP BY pv.path
-         ORDER BY views DESC
-         LIMIT 12`,
-        dateArgs
-      ),
-      dbAll(
-        `SELECT
-           COALESCE(NULLIF(country, ''), 'Unknown') AS country,
-           country_code,
-           COUNT(*) AS sessions,
-           COUNT(DISTINCT visitor_id) AS visitors
-         FROM visitor_sessions
-         WHERE 1=1 ${botClause} ${dateFilter}
-         GROUP BY country, country_code
-         ORDER BY sessions DESC
-         LIMIT 10`,
-        dateArgs
-      ),
-      dbAll(
-        `SELECT
-           CASE
-             WHEN COALESCE(utm_source, '') != '' THEN utm_source || COALESCE(' / ' || NULLIF(utm_medium, ''), '')
-             WHEN COALESCE(referrer_domain, '') != '' THEN referrer_domain
-             ELSE 'Direct / Bookmark'
-           END AS source,
-           COUNT(*) AS sessions
-         FROM visitor_sessions
-         WHERE 1=1 ${botClause} ${dateFilter}
-         GROUP BY source
-         ORDER BY sessions DESC
-         LIMIT 10`,
-        dateArgs
-      ),
-      dbAll(
-        `SELECT COALESCE(NULLIF(device_type, ''), 'unknown') AS device, COUNT(*) AS sessions
-         FROM visitor_sessions
-         WHERE 1=1 ${botClause} ${dateFilter}
-         GROUP BY device
-         ORDER BY sessions DESC`,
-        dateArgs
-      ),
-      dbAll(
-        `SELECT COALESCE(NULLIF(browser, ''), 'Unknown') AS browser, COUNT(*) AS sessions
-         FROM visitor_sessions
-         WHERE 1=1 ${botClause} ${dateFilter}
-         GROUP BY browser
-         ORDER BY sessions DESC
-         LIMIT 6`,
-        dateArgs
-      ),
-      dbAll(
-        `SELECT id, name, country, treatment_category, form_type, status, ip_address, geo_country, geo_city, time_on_site_sec, created_at
-         FROM leads
-         ORDER BY created_at DESC
-         LIMIT 6`
-      )
-    ]);
-
-    const totalSessions = Number(kpiSessions?.total_sessions || 0);
-    const totalLeads = Number(kpiLeads?.total_leads || 0);
-    const conversionRate = totalSessions > 0 ? Number(((totalLeads / totalSessions) * 100).toFixed(2)) : 0;
-
-    const dayMap = new Map();
-    for (const row of dailySessions) {
-      dayMap.set(row.day, { day: row.day, sessions: row.sessions, visitors: row.visitors, leads: 0 });
-    }
-    for (const row of dailyLeads) {
-      const existing = dayMap.get(row.day) || { day: row.day, sessions: 0, visitors: 0, leads: 0 };
-      existing.leads = row.leads;
-      dayMap.set(row.day, existing);
-    }
-    const timeseries = Array.from(dayMap.values()).sort((a, b) => a.day.localeCompare(b.day));
-
+    const bundle = await fetchAnalyticsBundle(range, hideBots);
     return res.json({
       ok: true,
-      kpis: {
-        uniqueVisitors: Number(kpiSessions?.unique_visitors || 0),
-        totalSessions,
-        totalPageviews: Number(kpiSessions?.total_pageviews || 0),
-        avgSessionDurationSec: Math.round(Number(kpiSessions?.avg_session_duration_sec || 0)),
-        totalLeads,
-        newLeads: Number(kpiNewLeads?.new_leads || 0),
-        whatsappClicks: Number(whatsappClicks?.count || 0),
-        phoneClicks: Number(phoneClicks?.count || 0),
-        conversionRate
-      },
-      timeseries,
-      topPages,
-      topCountries,
-      topSources,
-      devices,
-      browsers,
-      recentLeads
+      rangeLabel: range.label,
+      ...bundle
     });
   } catch (err) {
     console.error('[admin/overview]', err.message);
     return res.status(500).json({ error: 'Failed to load analytics overview.' });
+  }
+});
+
+router.get('/reports/pdf', async (req, res) => {
+  try {
+    const range = resolveDateRange(req.query);
+    if (range.error) return res.status(400).json({ error: range.error });
+    const hideBots = req.query.hideBots !== 'false';
+    const botClause = hideBots ? 'AND vs.is_bot = 0' : '';
+
+    const sessRange = buildRangeClause('vs.started_at', range);
+    const leadRange = buildRangeClause('created_at', range);
+    const evRange = buildRangeClause('e.created_at', range);
+
+    const [bundle, leads, sessions, events] = await Promise.all([
+      fetchAnalyticsBundle(range, hideBots),
+      dbAll(
+        `SELECT * FROM leads ${leadRange.whereSql} ORDER BY created_at DESC LIMIT 500`,
+        leadRange.args
+      ),
+      dbAll(
+        `SELECT vs.*,
+                (SELECT COUNT(*) FROM leads l WHERE l.session_id = vs.session_id) AS lead_count
+         FROM visitor_sessions vs
+         WHERE 1=1 ${botClause} ${sessRange.andSql}
+         ORDER BY vs.started_at DESC
+         LIMIT 150`,
+        sessRange.args
+      ),
+      dbAll(
+        `SELECT e.*, vs.country, vs.city
+         FROM events e
+         LEFT JOIN visitor_sessions vs ON vs.session_id = e.session_id
+         WHERE 1=1 ${evRange.andSql}
+         ORDER BY e.created_at DESC
+         LIMIT 120`,
+        evRange.args
+      )
+    ]);
+
+    const pdfBuffer = await buildAnalyticsPdfBuffer({
+      meta: {
+        rangeLabel: range.label,
+        hideBots,
+        generatedAt: new Date().toISOString(),
+        generatedBy: req.adminUser.username
+      },
+      ...bundle,
+      leads,
+      sessions,
+      events
+    });
+
+    await logAudit(
+      req.adminUser.username,
+      'export_report_pdf',
+      getClientIp(req),
+      `Generated PDF report (${range.label}, bots=${hideBots ? 'hidden' : 'included'})`
+    );
+
+    const filename = `aarogyatra-report-${range.fileSlug}.pdf`;
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.setHeader('Content-Length', String(pdfBuffer.length));
+    return res.send(pdfBuffer);
+  } catch (err) {
+    console.error('[admin/reports/pdf]', err);
+    return res.status(500).json({ error: 'Failed to generate PDF report.' });
   }
 });
 

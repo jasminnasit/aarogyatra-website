@@ -261,8 +261,11 @@ export default function AdminPage() {
   const [adminUser, setAdminUser] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
   const [days, setDays] = useState('30');
+  const [customStart, setCustomStart] = useState(() => new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10));
+  const [customEnd, setCustomEnd] = useState(() => new Date().toISOString().slice(0, 10));
   const [hideBots, setHideBots] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [bannerMsg, setBannerMsg] = useState('');
 
   // Overview state
@@ -313,7 +316,15 @@ export default function AdminPage() {
     setLoading(true);
     try {
       if (activeTab === 'overview') {
-        const data = await apiFetch(`/api/admin/overview?days=${days}&hideBots=${hideBots}`);
+        const qs = new URLSearchParams({
+          days,
+          hideBots: String(hideBots)
+        });
+        if (days === 'custom') {
+          qs.set('startDate', customStart);
+          qs.set('endDate', customEnd);
+        }
+        const data = await apiFetch(`/api/admin/overview?${qs}`);
         setOverview(data);
       } else if (activeTab === 'leads') {
         const qs = new URLSearchParams({
@@ -347,7 +358,55 @@ export default function AdminPage() {
     } finally {
       setLoading(false);
     }
-  }, [authState, activeTab, days, hideBots, leadFilters, sessionFilters, eventFilter, handleUnauthorized]);
+  }, [authState, activeTab, days, customStart, customEnd, hideBots, leadFilters, sessionFilters, eventFilter, handleUnauthorized]);
+
+  const downloadPdfReport = async (overridePreset = null) => {
+    const preset = overridePreset || days;
+    setBannerMsg('');
+    if (preset === 'custom' && (!customStart || !customEnd || customStart > customEnd)) {
+      setBannerMsg('Please pick a valid start and end date (start date must be before or equal to end date).');
+      return;
+    }
+    setDownloadingPdf(true);
+    try {
+      const qs = new URLSearchParams({
+        preset,
+        hideBots: String(hideBots)
+      });
+      if (preset === 'custom') {
+        qs.set('startDate', customStart);
+        qs.set('endDate', customEnd);
+      }
+      const res = await fetch(`/api/admin/reports/pdf?${qs}`, {
+        credentials: 'include'
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || 'Failed to generate PDF report.');
+      }
+      const blob = await res.blob();
+      const cd = res.headers.get('content-disposition') || '';
+      const match = cd.match(/filename="([^"]+)"/);
+      const filename = match ? match[1] : `aarogyatra-report-${preset}.pdf`;
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setBannerMsg(err.message || 'Unable to download PDF report.');
+    } finally {
+      setDownloadingPdf(false);
+    }
+  };
 
   useEffect(() => {
     loadActiveTab();
@@ -503,6 +562,7 @@ export default function AdminPage() {
               { id: 'leads', label: 'Leads', icon: FileText },
               { id: 'sessions', label: 'Visitors & Sessions', icon: Users },
               { id: 'events', label: 'Clicks & Events', icon: MousePointerClick },
+              { id: 'reports', label: 'Reports (PDF)', icon: Download },
               { id: 'security', label: 'Security & Audit', icon: Shield }
             ].map((tab) => {
               const Icon = tab.icon;
@@ -524,7 +584,7 @@ export default function AdminPage() {
           </nav>
 
           {(activeTab === 'overview' || activeTab === 'sessions') && (
-            <div className="flex items-center gap-3 text-xs font-semibold">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
               <label className="inline-flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 cursor-pointer">
                 <input
                   type="checkbox"
@@ -535,16 +595,48 @@ export default function AdminPage() {
                 <span>Hide Bots</span>
               </label>
               {activeTab === 'overview' && (
-                <select
-                  value={days}
-                  onChange={(e) => setDays(e.target.value)}
-                  className="bg-white px-3 py-2 rounded-xl border border-slate-200 text-slate-800"
-                >
-                  <option value="7">Last 7 days</option>
-                  <option value="30">Last 30 days</option>
-                  <option value="90">Last 90 days</option>
-                  <option value="all">All time</option>
-                </select>
+                <>
+                  <select
+                    value={days}
+                    onChange={(e) => setDays(e.target.value)}
+                    className="bg-white px-3 py-2 rounded-xl border border-slate-200 text-slate-800"
+                  >
+                    <option value="7">Last 7 days</option>
+                    <option value="15">Last 15 days</option>
+                    <option value="30">Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                    <option value="all">All time</option>
+                    <option value="custom">Custom range</option>
+                  </select>
+                  {days === 'custom' && (
+                    <div className="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-slate-200">
+                      <input
+                        type="date"
+                        value={customStart}
+                        max={customEnd}
+                        onChange={(e) => setCustomStart(e.target.value)}
+                        className="text-xs text-slate-800 focus:outline-hidden"
+                      />
+                      <span className="text-slate-400">to</span>
+                      <input
+                        type="date"
+                        value={customEnd}
+                        min={customStart}
+                        onChange={(e) => setCustomEnd(e.target.value)}
+                        className="text-xs text-slate-800 focus:outline-hidden"
+                      />
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    disabled={downloadingPdf}
+                    onClick={() => downloadPdfReport()}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    {downloadingPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                    <span>{downloadingPdf ? 'Generating...' : 'Download PDF'}</span>
+                  </button>
+                </>
               )}
             </div>
           )}
@@ -1004,6 +1096,136 @@ export default function AdminPage() {
                   )}
                 </tbody>
               </table>
+            </div>
+          </div>
+        )}
+
+        {/* REPORTS (PDF) TAB */}
+        {activeTab === 'reports' && (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-6">
+              <div>
+                <h2 className="text-xl font-bold font-outfit text-slate-900">
+                  Generate PDF Analytics &amp; Leads Report
+                </h2>
+                <p className="text-sm text-slate-600 mt-1">
+                  Download a formatted landscape PDF containing traffic KPIs, daily trends, top pages, countries/cities, UTMs, devices, full submitted leads, visitor sessions, and click events.
+                </p>
+              </div>
+
+              <div className="space-y-2.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Select Report Period
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    { id: '7', label: 'Last 7 Days' },
+                    { id: '15', label: 'Last 15 Days' },
+                    { id: '30', label: 'Last 30 Days' },
+                    { id: '90', label: 'Last 90 Days' },
+                    { id: 'all', label: 'All Time' },
+                    { id: 'custom', label: 'Custom Date Range' }
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setDays(opt.id)}
+                      className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                        days === opt.id
+                          ? 'bg-slate-900 text-white border-slate-900'
+                          : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {days === 'custom' && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                  <div>
+                    <label htmlFor="report-start-date" className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      From Date
+                    </label>
+                    <input
+                      id="report-start-date"
+                      type="date"
+                      value={customStart}
+                      max={customEnd}
+                      onChange={(e) => setCustomStart(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="report-end-date" className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                      To Date
+                    </label>
+                    <input
+                      id="report-end-date"
+                      type="date"
+                      value={customEnd}
+                      min={customStart}
+                      onChange={(e) => setCustomEnd(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-900"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <label className="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={hideBots}
+                  onChange={(e) => setHideBots(e.target.checked)}
+                  className="rounded text-teal-600 w-4 h-4"
+                />
+                <span>Exclude search engine &amp; automated bots from traffic totals</span>
+              </label>
+
+              <div className="pt-2 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  disabled={downloadingPdf}
+                  onClick={() => downloadPdfReport()}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  {downloadingPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                  <span>{downloadingPdf ? 'Generating PDF Report...' : 'Download PDF Report'}</span>
+                </button>
+                <a
+                  href="/api/admin/leads/export/csv"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition-colors"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Export Raw Leads CSV</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="bg-slate-900 text-white rounded-2xl p-6 space-y-4 border border-slate-800">
+              <h3 className="text-base font-bold font-outfit text-white">What&apos;s Included in the PDF</h3>
+              <ul className="space-y-2.5 text-sm text-slate-200">
+                {[
+                  'Executive Summary KPIs (Visitors, Sessions, Pageviews, Avg Time, Leads, Conv. Rate, WhatsApp/Phone/Email clicks)',
+                  'Daily Traffic & Leads Trend table',
+                  'Top Pages with Views, Avg Time Spent & Scroll Depth',
+                  'Country & City geographic breakdown',
+                  'Traffic Sources, Referrers & UTM campaigns',
+                  'Devices & Browsers breakdown',
+                  'Complete Submitted Leads table (IP, Location, Page, Time, Status & Notes)',
+                  'Visitor Sessions log (latest 150 sessions)',
+                  'Conversion & Click Events log (WhatsApp, Phone, Email, Forms)'
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="text-teal-400 font-bold mt-0.5">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-slate-400 pt-2 border-t border-slate-800">
+                All timestamps in the PDF are formatted in IST (`Asia/Kolkata`).
+              </p>
             </div>
           </div>
         )}
