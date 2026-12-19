@@ -1,5 +1,5 @@
 import express from 'express';
-import { db, logAudit } from '../db.js';
+import { dbAll, dbGet, dbRun, logAudit } from '../db.js';
 import { requireAuth } from '../middleware/auth.js';
 import { cleanText, escapeCsvCell, getClientIp } from '../utils/security.js';
 
@@ -15,7 +15,7 @@ function getSinceIso(daysParam) {
   return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
 }
 
-router.get('/overview', (req, res) => {
+router.get('/overview', async (req, res) => {
   try {
     const sinceIso = getSinceIso(req.query.days || '30');
     const hideBots = req.query.hideBots !== 'false';
@@ -27,73 +27,55 @@ router.get('/overview', (req, res) => {
     const leadDateFilter = sinceIso ? 'WHERE created_at >= ?' : '';
     const evDateFilter = sinceIso ? 'AND created_at >= ?' : '';
 
-    const kpiSessions = db
-      .prepare(
+    const [
+      kpiSessions,
+      kpiLeads,
+      kpiNewLeads,
+      whatsappClicks,
+      phoneClicks,
+      dailySessions,
+      dailyLeads,
+      topPages,
+      topCountries,
+      topSources,
+      devices,
+      browsers,
+      recentLeads
+    ] = await Promise.all([
+      dbGet(
         `SELECT
            COUNT(*) AS total_sessions,
            COUNT(DISTINCT visitor_id) AS unique_visitors,
            COALESCE(AVG(NULLIF(total_duration_sec, 0)), 0) AS avg_session_duration_sec,
            COALESCE(SUM(page_count), 0) AS total_pageviews
          FROM visitor_sessions
-         WHERE 1=1 ${botClause} ${dateFilter}`
-      )
-      .get(...dateArgs);
-
-    const kpiLeads = db
-      .prepare(`SELECT COUNT(*) AS total_leads FROM leads ${leadDateFilter}`)
-      .get(...dateArgs);
-
-    const kpiNewLeads = db
-      .prepare(`SELECT COUNT(*) AS new_leads FROM leads WHERE status = 'New' ${sinceIso ? 'AND created_at >= ?' : ''}`)
-      .get(...dateArgs);
-
-    const whatsappClicks = db
-      .prepare(`SELECT COUNT(*) AS count FROM events WHERE event_type = 'whatsapp_click' ${evDateFilter}`)
-      .get(...dateArgs);
-
-    const phoneClicks = db
-      .prepare(`SELECT COUNT(*) AS count FROM events WHERE event_type = 'phone_click' ${evDateFilter}`)
-      .get(...dateArgs);
-
-    const totalSessions = Number(kpiSessions?.total_sessions || 0);
-    const totalLeads = Number(kpiLeads?.total_leads || 0);
-    const conversionRate = totalSessions > 0 ? Number(((totalLeads / totalSessions) * 100).toFixed(2)) : 0;
-
-    // Daily trend (last N days, capped at 90 for chart readability)
-    const dailySessions = db
-      .prepare(
+         WHERE 1=1 ${botClause} ${dateFilter}`,
+        dateArgs
+      ),
+      dbGet(`SELECT COUNT(*) AS total_leads FROM leads ${leadDateFilter}`, dateArgs),
+      dbGet(
+        `SELECT COUNT(*) AS new_leads FROM leads WHERE status = 'New' ${sinceIso ? 'AND created_at >= ?' : ''}`,
+        dateArgs
+      ),
+      dbGet(`SELECT COUNT(*) AS count FROM events WHERE event_type = 'whatsapp_click' ${evDateFilter}`, dateArgs),
+      dbGet(`SELECT COUNT(*) AS count FROM events WHERE event_type = 'phone_click' ${evDateFilter}`, dateArgs),
+      dbAll(
         `SELECT substr(started_at, 1, 10) AS day, COUNT(*) AS sessions, COUNT(DISTINCT visitor_id) AS visitors
          FROM visitor_sessions
          WHERE 1=1 ${botClause} ${dateFilter}
          GROUP BY day
-         ORDER BY day ASC`
-      )
-      .all(...dateArgs);
-
-    const dailyLeads = db
-      .prepare(
+         ORDER BY day ASC`,
+        dateArgs
+      ),
+      dbAll(
         `SELECT substr(created_at, 1, 10) AS day, COUNT(*) AS leads
          FROM leads
          ${leadDateFilter}
          GROUP BY day
-         ORDER BY day ASC`
-      )
-      .all(...dateArgs);
-
-    const dayMap = new Map();
-    for (const row of dailySessions) {
-      dayMap.set(row.day, { day: row.day, sessions: row.sessions, visitors: row.visitors, leads: 0 });
-    }
-    for (const row of dailyLeads) {
-      const existing = dayMap.get(row.day) || { day: row.day, sessions: 0, visitors: 0, leads: 0 };
-      existing.leads = row.leads;
-      dayMap.set(row.day, existing);
-    }
-    const timeseries = Array.from(dayMap.values()).sort((a, b) => a.day.localeCompare(b.day));
-
-    // Top pages with avg time spent & scroll depth
-    const topPages = db
-      .prepare(
+         ORDER BY day ASC`,
+        dateArgs
+      ),
+      dbAll(
         `SELECT
            pv.path,
            COUNT(*) AS views,
@@ -105,13 +87,10 @@ router.get('/overview', (req, res) => {
          WHERE 1=1 ${hideBots ? 'AND vs.is_bot = 0' : ''} ${pvDateFilter}
          GROUP BY pv.path
          ORDER BY views DESC
-         LIMIT 12`
-      )
-      .all(...dateArgs);
-
-    // Top countries
-    const topCountries = db
-      .prepare(
+         LIMIT 12`,
+        dateArgs
+      ),
+      dbAll(
         `SELECT
            COALESCE(NULLIF(country, ''), 'Unknown') AS country,
            country_code,
@@ -121,13 +100,10 @@ router.get('/overview', (req, res) => {
          WHERE 1=1 ${botClause} ${dateFilter}
          GROUP BY country, country_code
          ORDER BY sessions DESC
-         LIMIT 10`
-      )
-      .all(...dateArgs);
-
-    // Traffic sources (UTM source or referrer domain or Direct)
-    const topSources = db
-      .prepare(
+         LIMIT 10`,
+        dateArgs
+      ),
+      dbAll(
         `SELECT
            CASE
              WHEN COALESCE(utm_source, '') != '' THEN utm_source || COALESCE(' / ' || NULLIF(utm_medium, ''), '')
@@ -139,39 +115,48 @@ router.get('/overview', (req, res) => {
          WHERE 1=1 ${botClause} ${dateFilter}
          GROUP BY source
          ORDER BY sessions DESC
-         LIMIT 10`
-      )
-      .all(...dateArgs);
-
-    const devices = db
-      .prepare(
+         LIMIT 10`,
+        dateArgs
+      ),
+      dbAll(
         `SELECT COALESCE(NULLIF(device_type, ''), 'unknown') AS device, COUNT(*) AS sessions
          FROM visitor_sessions
          WHERE 1=1 ${botClause} ${dateFilter}
          GROUP BY device
-         ORDER BY sessions DESC`
-      )
-      .all(...dateArgs);
-
-    const browsers = db
-      .prepare(
+         ORDER BY sessions DESC`,
+        dateArgs
+      ),
+      dbAll(
         `SELECT COALESCE(NULLIF(browser, ''), 'Unknown') AS browser, COUNT(*) AS sessions
          FROM visitor_sessions
          WHERE 1=1 ${botClause} ${dateFilter}
          GROUP BY browser
          ORDER BY sessions DESC
-         LIMIT 6`
-      )
-      .all(...dateArgs);
-
-    const recentLeads = db
-      .prepare(
+         LIMIT 6`,
+        dateArgs
+      ),
+      dbAll(
         `SELECT id, name, country, treatment_category, form_type, status, ip_address, geo_country, geo_city, time_on_site_sec, created_at
          FROM leads
          ORDER BY created_at DESC
          LIMIT 6`
       )
-      .all();
+    ]);
+
+    const totalSessions = Number(kpiSessions?.total_sessions || 0);
+    const totalLeads = Number(kpiLeads?.total_leads || 0);
+    const conversionRate = totalSessions > 0 ? Number(((totalLeads / totalSessions) * 100).toFixed(2)) : 0;
+
+    const dayMap = new Map();
+    for (const row of dailySessions) {
+      dayMap.set(row.day, { day: row.day, sessions: row.sessions, visitors: row.visitors, leads: 0 });
+    }
+    for (const row of dailyLeads) {
+      const existing = dayMap.get(row.day) || { day: row.day, sessions: 0, visitors: 0, leads: 0 };
+      existing.leads = row.leads;
+      dayMap.set(row.day, existing);
+    }
+    const timeseries = Array.from(dayMap.values()).sort((a, b) => a.day.localeCompare(b.day));
 
     return res.json({
       ok: true,
@@ -200,7 +185,7 @@ router.get('/overview', (req, res) => {
   }
 });
 
-router.get('/leads', (req, res) => {
+router.get('/leads', async (req, res) => {
   try {
     const status = cleanText(req.query.status, 40);
     const formType = cleanText(req.query.formType, 80);
@@ -227,10 +212,10 @@ router.get('/leads', (req, res) => {
     }
 
     const whereSql = where.join(' AND ');
-    const totalRow = db.prepare(`SELECT COUNT(*) AS count FROM leads WHERE ${whereSql}`).get(...params);
-    const rows = db
-      .prepare(`SELECT * FROM leads WHERE ${whereSql} ORDER BY created_at DESC LIMIT ? OFFSET ?`)
-      .all(...params, limit, offset);
+    const [totalRow, rows] = await Promise.all([
+      dbGet(`SELECT COUNT(*) AS count FROM leads WHERE ${whereSql}`, params),
+      dbAll(`SELECT * FROM leads WHERE ${whereSql} ORDER BY created_at DESC LIMIT ? OFFSET ?`, [...params, limit, offset])
+    ]);
 
     return res.json({
       ok: true,
@@ -245,9 +230,9 @@ router.get('/leads', (req, res) => {
   }
 });
 
-router.get('/leads/export/csv', (req, res) => {
+router.get('/leads/export/csv', async (req, res) => {
   try {
-    const rows = db.prepare('SELECT * FROM leads ORDER BY created_at DESC').all();
+    const rows = await dbAll('SELECT * FROM leads ORDER BY created_at DESC');
     const headers = [
       'ID', 'Created At', 'Status', 'Form Type', 'Source Form', 'Name', 'Email',
       'Phone / WhatsApp', 'Country', 'Treatment Category', 'Preferred Contact',
@@ -270,7 +255,7 @@ router.get('/leads/export/csv', (req, res) => {
       );
     }
 
-    logAudit(req.adminUser.username, 'export_leads_csv', getClientIp(req), `Exported ${rows.length} leads`);
+    await logAudit(req.adminUser.username, 'export_leads_csv', getClientIp(req), `Exported ${rows.length} leads`);
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', `attachment; filename="aarogyatra-leads-${new Date().toISOString().slice(0, 10)}.csv"`);
     return res.send(lines.join('\n'));
@@ -280,12 +265,12 @@ router.get('/leads/export/csv', (req, res) => {
   }
 });
 
-router.get('/leads/:id', (req, res) => {
+router.get('/leads/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) return res.status(400).json({ error: 'Invalid lead ID.' });
 
-    const lead = db.prepare('SELECT * FROM leads WHERE id = ?').get(id);
+    const lead = await dbGet('SELECT * FROM leads WHERE id = ?', [id]);
     if (!lead) return res.status(404).json({ error: 'Lead not found.' });
 
     let session = null;
@@ -293,13 +278,11 @@ router.get('/leads/:id', (req, res) => {
     let events = [];
 
     if (lead.session_id) {
-      session = db.prepare('SELECT * FROM visitor_sessions WHERE session_id = ?').get(lead.session_id);
-      pageViews = db
-        .prepare('SELECT * FROM page_views WHERE session_id = ? ORDER BY entered_at ASC')
-        .all(lead.session_id);
-      events = db
-        .prepare('SELECT * FROM events WHERE session_id = ? ORDER BY created_at ASC')
-        .all(lead.session_id);
+      [session, pageViews, events] = await Promise.all([
+        dbGet('SELECT * FROM visitor_sessions WHERE session_id = ?', [lead.session_id]),
+        dbAll('SELECT * FROM page_views WHERE session_id = ? ORDER BY entered_at ASC', [lead.session_id]),
+        dbAll('SELECT * FROM events WHERE session_id = ? ORDER BY created_at ASC', [lead.session_id])
+      ]);
     }
 
     return res.json({ ok: true, lead, session, pageViews, events });
@@ -309,12 +292,12 @@ router.get('/leads/:id', (req, res) => {
   }
 });
 
-router.patch('/leads/:id', (req, res) => {
+router.patch('/leads/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) return res.status(400).json({ error: 'Invalid lead ID.' });
 
-    const existing = db.prepare('SELECT id, status, notes FROM leads WHERE id = ?').get(id);
+    const existing = await dbGet('SELECT id, status, notes FROM leads WHERE id = ?', [id]);
     if (!existing) return res.status(404).json({ error: 'Lead not found.' });
 
     const status = req.body?.status !== undefined ? cleanText(req.body.status, 40) : existing.status;
@@ -324,10 +307,10 @@ router.patch('/leads/:id', (req, res) => {
     const notes = req.body?.notes !== undefined ? cleanText(req.body.notes, 4000) : existing.notes;
     const nowIso = new Date().toISOString();
 
-    db.prepare('UPDATE leads SET status = ?, notes = ?, updated_at = ? WHERE id = ?').run(status, notes, nowIso, id);
-    logAudit(req.adminUser.username, 'lead_updated', getClientIp(req), `Lead #${id} -> status: ${status}`);
+    await dbRun('UPDATE leads SET status = ?, notes = ?, updated_at = ? WHERE id = ?', [status, notes, nowIso, id]);
+    await logAudit(req.adminUser.username, 'lead_updated', getClientIp(req), `Lead #${id} -> status: ${status}`);
 
-    const updated = db.prepare('SELECT * FROM leads WHERE id = ?').get(id);
+    const updated = await dbGet('SELECT * FROM leads WHERE id = ?', [id]);
     return res.json({ ok: true, lead: updated });
   } catch (err) {
     console.error('[admin/leads/:id PATCH]', err.message);
@@ -335,16 +318,16 @@ router.patch('/leads/:id', (req, res) => {
   }
 });
 
-router.delete('/leads/:id', (req, res) => {
+router.delete('/leads/:id', async (req, res) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) return res.status(400).json({ error: 'Invalid lead ID.' });
 
-    const existing = db.prepare('SELECT id, name FROM leads WHERE id = ?').get(id);
+    const existing = await dbGet('SELECT id, name FROM leads WHERE id = ?', [id]);
     if (!existing) return res.status(404).json({ error: 'Lead not found.' });
 
-    db.prepare('DELETE FROM leads WHERE id = ?').run(id);
-    logAudit(req.adminUser.username, 'lead_deleted', getClientIp(req), `Deleted lead #${id} (${existing.name})`);
+    await dbRun('DELETE FROM leads WHERE id = ?', [id]);
+    await logAudit(req.adminUser.username, 'lead_deleted', getClientIp(req), `Deleted lead #${id} (${existing.name})`);
     return res.json({ ok: true });
   } catch (err) {
     console.error('[admin/leads/:id DELETE]', err.message);
@@ -352,7 +335,7 @@ router.delete('/leads/:id', (req, res) => {
   }
 });
 
-router.get('/sessions', (req, res) => {
+router.get('/sessions', async (req, res) => {
   try {
     const search = cleanText(req.query.search, 120);
     const country = cleanText(req.query.country, 80);
@@ -385,18 +368,19 @@ router.get('/sessions', (req, res) => {
     }
 
     const whereSql = where.join(' AND ');
-    const totalRow = db.prepare(`SELECT COUNT(*) AS count FROM visitor_sessions vs WHERE ${whereSql}`).get(...params);
-    const rows = db
-      .prepare(
+    const [totalRow, rows] = await Promise.all([
+      dbGet(`SELECT COUNT(*) AS count FROM visitor_sessions vs WHERE ${whereSql}`, params),
+      dbAll(
         `SELECT vs.*,
                 (SELECT COUNT(*) FROM leads l WHERE l.session_id = vs.session_id) AS lead_count,
                 (SELECT COUNT(*) FROM events e WHERE e.session_id = vs.session_id) AS event_count
          FROM visitor_sessions vs
          WHERE ${whereSql}
          ORDER BY vs.last_seen_at DESC
-         LIMIT ? OFFSET ?`
+         LIMIT ? OFFSET ?`,
+        [...params, limit, offset]
       )
-      .all(...params, limit, offset);
+    ]);
 
     return res.json({
       ok: true,
@@ -411,21 +395,17 @@ router.get('/sessions', (req, res) => {
   }
 });
 
-router.get('/sessions/:sessionId', (req, res) => {
+router.get('/sessions/:sessionId', async (req, res) => {
   try {
     const sessionId = cleanText(req.params.sessionId, 80);
-    const session = db.prepare('SELECT * FROM visitor_sessions WHERE session_id = ?').get(sessionId);
+    const session = await dbGet('SELECT * FROM visitor_sessions WHERE session_id = ?', [sessionId]);
     if (!session) return res.status(404).json({ error: 'Session not found.' });
 
-    const pageViews = db
-      .prepare('SELECT * FROM page_views WHERE session_id = ? ORDER BY entered_at ASC')
-      .all(sessionId);
-    const events = db
-      .prepare('SELECT * FROM events WHERE session_id = ? ORDER BY created_at ASC')
-      .all(sessionId);
-    const leads = db
-      .prepare('SELECT id, name, form_type, status, treatment_category, created_at FROM leads WHERE session_id = ? ORDER BY created_at DESC')
-      .all(sessionId);
+    const [pageViews, events, leads] = await Promise.all([
+      dbAll('SELECT * FROM page_views WHERE session_id = ? ORDER BY entered_at ASC', [sessionId]),
+      dbAll('SELECT * FROM events WHERE session_id = ? ORDER BY created_at ASC', [sessionId]),
+      dbAll('SELECT id, name, form_type, status, treatment_category, created_at FROM leads WHERE session_id = ? ORDER BY created_at DESC', [sessionId])
+    ]);
 
     return res.json({ ok: true, session, pageViews, events, leads });
   } catch (err) {
@@ -434,7 +414,7 @@ router.get('/sessions/:sessionId', (req, res) => {
   }
 });
 
-router.get('/events', (req, res) => {
+router.get('/events', async (req, res) => {
   try {
     const type = cleanText(req.query.type, 80);
     const page = Math.max(1, Number(req.query.page || 1));
@@ -449,17 +429,18 @@ router.get('/events', (req, res) => {
     }
 
     const whereSql = where.join(' AND ');
-    const totalRow = db.prepare(`SELECT COUNT(*) AS count FROM events e WHERE ${whereSql}`).get(...params);
-    const events = db
-      .prepare(
+    const [totalRow, events] = await Promise.all([
+      dbGet(`SELECT COUNT(*) AS count FROM events e WHERE ${whereSql}`, params),
+      dbAll(
         `SELECT e.*, vs.country, vs.city, vs.device_type, vs.browser
          FROM events e
          LEFT JOIN visitor_sessions vs ON vs.session_id = e.session_id
          WHERE ${whereSql}
          ORDER BY e.created_at DESC
-         LIMIT ? OFFSET ?`
+         LIMIT ? OFFSET ?`,
+        [...params, limit, offset]
       )
-      .all(...params, limit, offset);
+    ]);
 
     return res.json({
       ok: true,
@@ -474,9 +455,9 @@ router.get('/events', (req, res) => {
   }
 });
 
-router.get('/audit', (req, res) => {
+router.get('/audit', async (req, res) => {
   try {
-    const logs = db.prepare('SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT 100').all();
+    const logs = await dbAll('SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT 100');
     return res.json({ ok: true, logs });
   } catch (err) {
     console.error('[admin/audit]', err.message);

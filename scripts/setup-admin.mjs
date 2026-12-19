@@ -1,11 +1,11 @@
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
-import { db, initDatabase } from '../server/db.js';
+import { dbGet, dbRun, dbUrl, initDatabase } from '../server/db.js';
 import { hashPassword } from '../server/utils/security.js';
 
-initDatabase();
-
 async function main() {
+  await initDatabase();
+
   let username = process.env.ADMIN_USERNAME || '';
   let password = process.env.ADMIN_PASSWORD || '';
 
@@ -27,21 +27,21 @@ async function main() {
   const passwordHash = hashPassword(password);
   const nowIso = new Date().toISOString();
 
-  const existing = db.prepare('SELECT id FROM admin_users WHERE username = ?').get(username);
+  const existing = await dbGet('SELECT id FROM admin_users WHERE username = ?', [username]);
   if (existing) {
-    db.prepare('UPDATE admin_users SET password_hash = ? WHERE id = ?').run(passwordHash, existing.id);
-    console.log(`\nUpdated password for admin user "${username}".`);
+    await dbRun('UPDATE admin_users SET password_hash = ? WHERE id = ?', [passwordHash, existing.id]);
+    console.log(`\nUpdated password for admin user "${username}" on ${dbUrl}.`);
   } else {
-    db.prepare('DELETE FROM admin_users').run();
-    db.prepare('INSERT INTO admin_users (username, password_hash, created_at) VALUES (?, ?, ?)').run(
+    await dbRun('DELETE FROM admin_users');
+    await dbRun('INSERT INTO admin_users (username, password_hash, created_at) VALUES (?, ?, ?)', [
       username,
       passwordHash,
       nowIso
-    );
-    console.log(`\nCreated admin user "${username}".`);
+    ]);
+    console.log(`\nCreated admin user "${username}" on ${dbUrl}.`);
   }
 
-  console.log('\nOptional for stateless/container deploys — add these to your server .env:');
+  console.log('\nFor Render / container deploys — add these to your service Environment Variables:');
   console.log(`ADMIN_USERNAME=${username}`);
   console.log(`ADMIN_PASSWORD_HASH=${passwordHash}\n`);
 }

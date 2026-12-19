@@ -1,6 +1,6 @@
 import express from 'express';
 import rateLimit from 'express-rate-limit';
-import { db } from '../db.js';
+import { dbGet, dbRun } from '../db.js';
 import {
   cleanText,
   extractDomain,
@@ -19,7 +19,7 @@ const leadLimiter = rateLimit({
   message: { error: 'Too many submissions from this IP. Please try again later or WhatsApp us.' }
 });
 
-router.post('/', leadLimiter, (req, res) => {
+router.post('/', leadLimiter, async (req, res) => {
   try {
     const body = req.body || {};
     const name = cleanText(body.name || body.fullName, 160);
@@ -53,12 +53,9 @@ router.post('/', leadLimiter, (req, res) => {
     const geo = lookupGeo(ip);
     const uaInfo = parseUserAgent(req.headers['user-agent'] || '');
 
-    // Enrich lead with session analytics (time spent, pages viewed, landing page, UTMs)
     let session = null;
     if (sessionId) {
-      session = db
-        .prepare('SELECT * FROM visitor_sessions WHERE session_id = ?')
-        .get(sessionId);
+      session = await dbGet('SELECT * FROM visitor_sessions WHERE session_id = ?', [sessionId]);
     }
 
     const nowIso = new Date().toISOString();
@@ -77,17 +74,15 @@ router.post('/', leadLimiter, (req, res) => {
       Math.round(Number(body.pagesViewed || 0))
     );
 
-    const result = db
-      .prepare(
-        `INSERT INTO leads (
-          session_id, form_type, source_form, name, email, phone_whatsapp, country,
-          treatment_category, preferred_contact_method, language, message, files_json,
-          status, notes, ip_address, geo_country, geo_city, geo_region,
-          page_path, landing_page, referrer, utm_source, utm_medium, utm_campaign,
-          device_type, browser, os, time_on_site_sec, pages_viewed, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New', '', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-      )
-      .run(
+    const result = await dbRun(
+      `INSERT INTO leads (
+        session_id, form_type, source_form, name, email, phone_whatsapp, country,
+        treatment_category, preferred_contact_method, language, message, files_json,
+        status, notes, ip_address, geo_country, geo_city, geo_region,
+        page_path, landing_page, referrer, utm_source, utm_medium, utm_campaign,
+        device_type, browser, os, time_on_site_sec, pages_viewed, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'New', '', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
         sessionId || null,
         formType,
         sourceForm,
@@ -117,24 +112,25 @@ router.post('/', leadLimiter, (req, res) => {
         pagesViewed,
         nowIso,
         nowIso
-      );
+      ]
+    );
 
-    // Record lead conversion event
-    db.prepare(
+    await dbRun(
       `INSERT INTO events (session_id, event_type, event_label, page_path, destination, metadata_json, ip_address, created_at)
-       VALUES (?, 'form_submit', ?, ?, '', ?, ?, ?)`
-    ).run(
-      sessionId || null,
-      `${formType} (${sourceForm})`,
-      pagePath,
-      JSON.stringify({ leadId: Number(result.lastInsertRowid), country, treatmentCategory, referrerDomain: extractDomain(referrer) }),
-      ip,
-      nowIso
+       VALUES (?, 'form_submit', ?, ?, '', ?, ?, ?)`,
+      [
+        sessionId || null,
+        `${formType} (${sourceForm})`,
+        pagePath,
+        JSON.stringify({ leadId: result.lastInsertRowid, country, treatmentCategory, referrerDomain: extractDomain(referrer) }),
+        ip,
+        nowIso
+      ]
     );
 
     return res.status(201).json({
       ok: true,
-      id: Number(result.lastInsertRowid),
+      id: result.lastInsertRowid,
       message: 'Submission saved successfully.'
     });
   } catch (err) {

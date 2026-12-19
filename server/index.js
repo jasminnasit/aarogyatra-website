@@ -4,7 +4,7 @@ import express from 'express';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { config } from './config.js';
-import { initDatabase } from './db.js';
+import { dbUrl, initDatabase } from './db.js';
 import authRoutes from './routes/auth.js';
 import trackRoutes from './routes/track.js';
 import leadsRoutes from './routes/leads.js';
@@ -12,7 +12,7 @@ import adminRoutes from './routes/admin.js';
 import { renderSeoHtml } from './utils/seoRenderer.js';
 import { getSeoForPath } from '../src/utils/seoData.js';
 
-initDatabase();
+await initDatabase();
 
 const app = express();
 app.set('trust proxy', config.trustProxy);
@@ -140,5 +140,5 @@ app.get(/.*/, (req, res) => {
 
 app.listen(config.port, '0.0.0.0', () => {
   console.log(`[server] Aarogyatra Global Care running on http://0.0.0.0:${config.port} (${config.nodeEnv})`);
-  console.log(`[server] SQLite DB: ${config.dbPath}`);
+  console.log(`[server] Database: ${dbUrl.startsWith('libsql://') ? 'Turso Cloud (' + dbUrl + ')' : dbUrl}`);
 });

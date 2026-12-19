@@ -13,6 +13,8 @@ export const config = {
   canonicalHost: process.env.CANONICAL_HOST || 'www.aarogyatraglobalcare.com',
   enforceCanonicalHost: process.env.ENFORCE_CANONICAL_HOST === 'true',
   dbPath: path.resolve(process.cwd(), process.env.DB_PATH || './data/aarogyatra.sqlite'),
+  tursoDatabaseUrl: (process.env.TURSO_DATABASE_URL || '').trim(),
+  tursoAuthToken: (process.env.TURSO_AUTH_TOKEN || '').trim(),
   distDir: path.resolve(process.cwd(), 'dist'),
   trustProxy: process.env.TRUST_PROXY !== undefined ? (process.env.TRUST_PROXY === 'true' ? 1 : Number(process.env.TRUST_PROXY) || false) : 1,
   secureCookies: process.env.SECURE_COOKIES !== undefined ? process.env.SECURE_COOKIES === 'true' : isProd,

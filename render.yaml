@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: aarogyatra-web
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: SITE_URL
+        value: https://www.aarogyatraglobalcare.com
+      - key: CANONICAL_HOST
+        value: www.aarogyatraglobalcare.com
+      - key: ENFORCE_CANONICAL_HOST
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: SESSION_TTL_DAYS
+        value: "7"
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: VITE_GOOGLE_SHEET_URL
+        sync: false
+      - key: VITE_FORMSPREE_ENDPOINT
+        sync: false
+      - key: VITE_WEB3FORMS_ACCESS_KEY
+        sync: false

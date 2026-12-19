@@ -1,7 +1,7 @@
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import { config } from '../config.js';
-import { db, logAudit } from '../db.js';
+import { dbGet, dbRun, logAudit } from '../db.js';
 import { requireAuth } from '../middleware/auth.js';
 import {
   cleanText,
@@ -32,49 +32,59 @@ function setSessionCookie(res, token) {
   });
 }
 
-router.post('/login', loginLimiter, (req, res) => {
-  const username = cleanText(req.body?.username, 100);
-  const password = typeof req.body?.password === 'string' ? req.body.password : '';
-  const ip = getClientIp(req);
+router.post('/login', loginLimiter, async (req, res) => {
+  try {
+    const username = cleanText(req.body?.username, 100);
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    const ip = getClientIp(req);
 
-  if (!username || !password) {
-    return res.status(400).json({ error: 'Username and password are required.' });
-  }
-
-  const user = db.prepare('SELECT id, username, password_hash FROM admin_users WHERE username = ?').get(username);
-  if (!user || !verifyPassword(password, user.password_hash)) {
-    logAudit(username, 'login_failed', ip, 'Invalid username or password');
-    return res.status(401).json({ error: 'Invalid username or password.' });
-  }
-
-  const token = generateSessionToken();
-  const tokenHash = hashToken(token);
-  const now = new Date();
-  const expires = new Date(now.getTime() + config.sessionTtlDays * 24 * 60 * 60 * 1000);
-
-  db.prepare(
-    'INSERT INTO admin_sessions (token_hash, user_id, ip_address, user_agent, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?)'
-  ).run(tokenHash, user.id, ip, cleanText(req.headers['user-agent'], 300), now.toISOString(), expires.toISOString());
-
-  db.prepare('UPDATE admin_users SET last_login_at = ? WHERE id = ?').run(now.toISOString(), user.id);
-
-  setSessionCookie(res, token);
-  logAudit(user.username, 'login_success', ip, 'Admin session started');
-
-  return res.json({
-    ok: true,
-    user: {
-      username: user.username,
-      lastLoginAt: now.toISOString()
+    if (!username || !password) {
+      return res.status(400).json({ error: 'Username and password are required.' });
     }
-  });
+
+    const user = await dbGet('SELECT id, username, password_hash FROM admin_users WHERE username = ?', [username]);
+    if (!user || !verifyPassword(password, user.password_hash)) {
+      await logAudit(username, 'login_failed', ip, 'Invalid username or password');
+      return res.status(401).json({ error: 'Invalid username or password.' });
+    }
+
+    const token = generateSessionToken();
+    const tokenHash = hashToken(token);
+    const now = new Date();
+    const expires = new Date(now.getTime() + config.sessionTtlDays * 24 * 60 * 60 * 1000);
+
+    await dbRun(
+      'INSERT INTO admin_sessions (token_hash, user_id, ip_address, user_agent, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?)',
+      [tokenHash, user.id, ip, cleanText(req.headers['user-agent'], 300), now.toISOString(), expires.toISOString()]
+    );
+
+    await dbRun('UPDATE admin_users SET last_login_at = ? WHERE id = ?', [now.toISOString(), user.id]);
+
+    setSessionCookie(res, token);
+    await logAudit(user.username, 'login_success', ip, 'Admin session started');
+
+    return res.json({
+      ok: true,
+      user: {
+        username: user.username,
+        lastLoginAt: now.toISOString()
+      }
+    });
+  } catch (err) {
+    console.error('[auth/login]', err.message);
+    return res.status(500).json({ error: 'Login service error.' });
+  }
 });
 
-router.post('/logout', (req, res) => {
-  const token = req.cookies?.[config.sessionCookieName];
-  if (token) {
-    const tokenHash = hashToken(token);
-    db.prepare('DELETE FROM admin_sessions WHERE token_hash = ?').run(tokenHash);
+router.post('/logout', async (req, res) => {
+  try {
+    const token = req.cookies?.[config.sessionCookieName];
+    if (token) {
+      const tokenHash = hashToken(token);
+      await dbRun('DELETE FROM admin_sessions WHERE token_hash = ?', [tokenHash]);
+    }
+  } catch (err) {
+    console.error('[auth/logout]', err.message);
   }
   res.clearCookie(config.sessionCookieName, {
     httpOnly: true,
@@ -95,35 +105,40 @@ router.get('/me', requireAuth, (req, res) => {
   });
 });
 
-router.post('/change-password', requireAuth, (req, res) => {
-  const currentPassword = typeof req.body?.currentPassword === 'string' ? req.body.currentPassword : '';
-  const newPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
-  const ip = getClientIp(req);
+router.post('/change-password', requireAuth, async (req, res) => {
+  try {
+    const currentPassword = typeof req.body?.currentPassword === 'string' ? req.body.currentPassword : '';
+    const newPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
+    const ip = getClientIp(req);
 
-  if (!currentPassword || !newPassword) {
-    return res.status(400).json({ error: 'Current password and new password are required.' });
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ error: 'Current password and new password are required.' });
+    }
+    if (newPassword.length < 10) {
+      return res.status(400).json({ error: 'New password must be at least 10 characters long.' });
+    }
+
+    const user = await dbGet('SELECT id, username, password_hash FROM admin_users WHERE id = ?', [req.adminUser.id]);
+    if (!user || !verifyPassword(currentPassword, user.password_hash)) {
+      await logAudit(req.adminUser.username, 'password_change_failed', ip, 'Incorrect current password');
+      return res.status(400).json({ error: 'Current password is incorrect.' });
+    }
+
+    const newHash = hashPassword(newPassword);
+    await dbRun('UPDATE admin_users SET password_hash = ? WHERE id = ?', [newHash, user.id]);
+
+    // Invalidate all other sessions except current
+    await dbRun('DELETE FROM admin_sessions WHERE user_id = ? AND token_hash != ?', [
+      user.id,
+      req.adminUser.tokenHash
+    ]);
+
+    await logAudit(user.username, 'password_changed', ip, 'Admin password rotated; other sessions invalidated');
+    return res.json({ ok: true, message: 'Password updated successfully.' });
+  } catch (err) {
+    console.error('[auth/change-password]', err.message);
+    return res.status(500).json({ error: 'Failed to update password.' });
   }
-  if (newPassword.length < 10) {
-    return res.status(400).json({ error: 'New password must be at least 10 characters long.' });
-  }
-
-  const user = db.prepare('SELECT id, username, password_hash FROM admin_users WHERE id = ?').get(req.adminUser.id);
-  if (!user || !verifyPassword(currentPassword, user.password_hash)) {
-    logAudit(req.adminUser.username, 'password_change_failed', ip, 'Incorrect current password');
-    return res.status(400).json({ error: 'Current password is incorrect.' });
-  }
-
-  const newHash = hashPassword(newPassword);
-  db.prepare('UPDATE admin_users SET password_hash = ? WHERE id = ?').run(newHash, user.id);
-
-  // Invalidate all other sessions except current
-  db.prepare('DELETE FROM admin_sessions WHERE user_id = ? AND token_hash != ?').run(
-    user.id,
-    req.adminUser.tokenHash
-  );
-
-  logAudit(user.username, 'password_changed', ip, 'Admin password rotated; other sessions invalidated');
-  return res.json({ ok: true, message: 'Password updated successfully.' });
 });
 
 export default router;
