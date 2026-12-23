@@ -12,6 +12,7 @@ export const ROUTE_PATHS = {
   'medical-tourism-india-guide': '/medical-tourism-india-guide/',
   'why-international-patients-choose-india': '/why-international-patients-choose-india-for-medical-treatment/',
   'medical-treatment-cost-india': '/medical-treatment-cost-in-india-international-patients/',
+  'medical-visa-india-guide': '/medical-visa-for-india-international-patients/',
   contact: '/contact/',
   'privacy-policy': '/privacy-policy/',
   'terms-of-service': '/terms-of-service/',

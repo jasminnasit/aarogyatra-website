@@ -14,6 +14,7 @@ import FreeOpinionPage from './pages/FreeOpinionPage';
 import MedicalTourismGuidePage from './pages/MedicalTourismGuidePage';
 import WhyChooseIndiaPage from './pages/WhyChooseIndiaPage';
 import MedicalTreatmentCostPage from './pages/MedicalTreatmentCostPage';
+import MedicalVisaGuidePage from './pages/MedicalVisaGuidePage';
 import BlogPage from './pages/BlogPage';
 import AdminPage from './pages/AdminPage';
 import ContactPage from './pages/ContactPage';
@@ -170,6 +171,13 @@ export default function App() {
 
         {activePage === 'medical-treatment-cost-india' && (
           <MedicalTreatmentCostPage
+            setActivePage={handleSetActivePage}
+            setSelectedSpecialtyId={handleSetSelectedSpecialtyId}
+          />
+        )}
+
+        {activePage === 'medical-visa-india-guide' && (
+          <MedicalVisaGuidePage
             setActivePage={handleSetActivePage}
             setSelectedSpecialtyId={handleSetSelectedSpecialtyId}
           />

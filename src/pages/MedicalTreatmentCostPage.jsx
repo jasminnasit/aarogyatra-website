@@ -415,6 +415,22 @@ export default function MedicalTreatmentCostPage({ setActivePage, setSelectedSpe
                 Related Articles
               </h3>
               <a
+                href={getPathForRoute('medical-visa-india-guide')}
+                onClick={(e) => handlePageNav(e, 'medical-visa-india-guide')}
+                className="block p-4 rounded-2xl bg-slate-50 hover:bg-teal-50/70 border border-slate-200/80 hover:border-teal-200 transition-colors space-y-1.5 group"
+              >
+                <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                  Blog 04
+                </span>
+                <p className="text-sm font-bold text-slate-900 group-hover:text-teal-800 leading-snug">
+                  Medical Visa for India: A Guide for International Patients
+                </p>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 pt-1">
+                  <span>Read article</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </a>
+              <a
                 href={getPathForRoute('why-international-patients-choose-india')}
                 onClick={(e) => handlePageNav(e, 'why-international-patients-choose-india')}
                 className="block p-4 rounded-2xl bg-slate-50 hover:bg-teal-50/70 border border-slate-200/80 hover:border-teal-200 transition-colors space-y-1.5 group"

@@ -48,6 +48,22 @@ const BLOG_SCHEMAS = {
       { q: 'Can my insurance cover treatment in India?', a: "Coverage depends on your policy and insurer's requirements. Confirm eligibility, authorisation and documentation directly with your insurer before relying on reimbursement." },
       { q: 'What should I do if the treatment plan or estimate changes?', a: 'Ask the treating team to explain the clinical reason and request an updated estimate with the changed items identified. Discuss the options and payment implications before planned changes proceed, where feasible.' }
     ]
+  },
+  '/medical-visa-for-india-international-patients/': {
+    headline: 'Medical Visa for India: A Guide for International Patients',
+    description: 'Planning medical treatment in India? Understand Medical Visa requirements, documents, application steps and official visa portals before starting your medical journey.',
+    image: `${SITE_URL}/images/medical-visa-for-india.jpg`,
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    faqs: [
+      { q: 'Do I need a Medical Visa to travel to India for treatment?', a: 'Foreign nationals travelling to India for planned medical treatment should check the Medical Visa or e-Medical Visa requirements applicable to their nationality and treatment. The appropriate visa category should be confirmed through official Indian visa sources.' },
+      { q: 'Can I apply for an Indian Medical Visa online?', a: 'Eligible foreign nationals can apply for an e-Medical Visa through the official Indian e-Visa portal. Other applicants may need to follow the regular Medical Visa process through the relevant Indian mission or authorised visa application centre.' },
+      { q: 'Can my family member travel with me?', a: "Eligible family members or attendants may apply for a Medical Attendant Visa. The number of attendants permitted depends on the applicable rules and the patient's nationality." },
+      { q: 'What documents do I need from the hospital?', a: "Applicants may need a hospital invitation or confirmation letter containing relevant patient and treatment details. The exact requirements should be checked against the official checklist for the applicant's country." },
+      { q: 'How early should I apply for a Medical Visa?', a: 'Apply well in advance of your planned travel. Processing time varies by nationality, visa category and verification requirements. Check the current instructions on the official portal before applying.' },
+      { q: 'Can I extend my Medical Visa if my treatment takes longer?', a: 'An extension may be considered in certain circumstances, subject to the applicable rules and approval by the competent authorities. Patients should check the conditions of their specific visa and contact the relevant FRRO/FRO before their authorised stay expires.' },
+      { q: 'Where can I check my Medical Visa application status?', a: 'Applicants should use the official Indian e-Visa portal or follow the instructions provided by the relevant Indian mission or authorised visa application centre, depending on the application route.' }
+    ]
   }
 };
 
@@ -161,6 +177,18 @@ export const ROUTE_SEO_MAP = {
     parentBreadcrumb: { name: 'Blog', url: `${SITE_URL}/blog/` },
     blog: BLOG_SCHEMAS['/medical-treatment-cost-in-india-international-patients/'],
     faqs: BLOG_SCHEMAS['/medical-treatment-cost-in-india-international-patients/'].faqs
+  },
+  '/medical-visa-for-india-international-patients/': {
+    page: 'medical-visa-india-guide',
+    title: 'Medical Visa for India: Requirements, Documents and Application Process',
+    description: 'Planning medical treatment in India? Understand Medical Visa requirements, documents, application steps and official visa portals before starting your medical journey.',
+    h1: 'Medical Visa for India: A Guide for International Patients',
+    intro: 'Understand Medical Visa types, required documents, step-by-step application process, attendant visas, visa extensions and official Government of India portals.',
+    image: BLOG_SCHEMAS['/medical-visa-for-india-international-patients/'].image,
+    breadcrumb: 'Medical Visa Guide',
+    parentBreadcrumb: { name: 'Blog', url: `${SITE_URL}/blog/` },
+    blog: BLOG_SCHEMAS['/medical-visa-for-india-international-patients/'],
+    faqs: BLOG_SCHEMAS['/medical-visa-for-india-international-patients/'].faqs
   },
   '/contact/': {
     page: 'contact',

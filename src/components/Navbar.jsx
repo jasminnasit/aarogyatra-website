@@ -37,19 +37,19 @@ export default function Navbar({ activePage, setActivePage }) {
       {/* Main Navbar - Strictly Single Line Height */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 xl:h-20 flex-nowrap gap-2">
-          
+
           {/* Logo */}
-          <a 
+          <a
             href="/"
             onClick={(e) => handleNavClick(e, 'home')}
             className="flex items-center gap-2.5 text-left group shrink-0"
           >
-            <img 
-              src="/logo.jpg" 
-              alt="Aarogyatra Global Care Logo" 
+            <img
+              src="/logo.jpg"
+              alt="Aarogyatra Global Care Logo"
               width="48"
               height="48"
-              className="h-10 xl:h-12 w-auto object-contain rounded-lg shadow-xs group-hover:scale-105 transition-transform bg-white p-0.5" 
+              className="h-10 xl:h-12 w-auto object-contain rounded-lg shadow-xs group-hover:scale-105 transition-transform bg-white p-0.5"
             />
             <div className="flex flex-col justify-center">
               <span className="font-extrabold text-base xl:text-lg tracking-tight text-slate-900 font-outfit leading-tight">
@@ -70,18 +70,18 @@ export default function Navbar({ activePage, setActivePage }) {
                 (activePage === 'blog' ||
                   activePage === 'medical-tourism-india-guide' ||
                   activePage === 'why-international-patients-choose-india' ||
-                  activePage === 'medical-treatment-cost-india');
+                  activePage === 'medical-treatment-cost-india' ||
+                  activePage === 'medical-visa-india-guide');
               const isActive = activePage === link.id || isBlogActive;
               return (
                 <a
                   key={link.id}
                   href={href}
                   onClick={(e) => handleNavClick(e, link.id)}
-                  className={`px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-all ${
-                    isActive
+                  className={`px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-all ${isActive
                       ? 'text-teal-700 bg-teal-50 font-semibold'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
-                  }`}
+                    }`}
                 >
                   {link.label}
                 </a>
@@ -132,11 +132,10 @@ export default function Navbar({ activePage, setActivePage }) {
                 key={link.id}
                 href={href}
                 onClick={(e) => handleNavClick(e, link.id)}
-                className={`block w-full text-left px-4 py-3 rounded-lg text-base font-medium ${
-                  activePage === link.id
+                className={`block w-full text-left px-4 py-3 rounded-lg text-base font-medium ${activePage === link.id
                     ? 'text-teal-700 bg-teal-50 font-semibold'
                     : 'text-slate-700 hover:bg-slate-50'
-                }`}
+                  }`}
               >
                 {link.label}
               </a>

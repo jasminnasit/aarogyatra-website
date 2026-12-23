@@ -4,6 +4,16 @@ import { getPathForRoute } from '../utils/routes';
 
 const blogPosts = [
   {
+    id: 'medical-visa-india-guide',
+    badge: 'BLOG 04',
+    title: 'Medical Visa for India: A Guide for International Patients',
+    description:
+      'Planning medical treatment in India? Understand Medical Visa requirements, documents, application steps and official visa portals before starting your medical journey.',
+    image: '/images/medical-visa-for-india.jpg',
+    imageAlt:
+      'Medical Visa for India: A Guide for International Patients infographic covering visa types, documents to prepare, application process, and before you travel checklist'
+  },
+  {
     id: 'medical-treatment-cost-india',
     badge: 'BLOG 03',
     title: 'Cost of Medical Treatment in India: What International Patients Should Know',

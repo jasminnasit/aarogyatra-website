@@ -48,6 +48,7 @@ function buildCrawlerFallbackHtml(seo, canonical) {
           <a href="/medical-tourism-india-guide/">Medical Tourism Guide</a> |
           <a href="/why-international-patients-choose-india-for-medical-treatment/">Why Choose India</a> |
           <a href="/medical-treatment-cost-in-india-international-patients/">Treatment Cost Guide</a> |
+          <a href="/medical-visa-for-india-international-patients/">Medical Visa Guide</a> |
           <a href="/faqs/">FAQs</a> |
           <a href="/contact/">Contact</a>
         </nav>
