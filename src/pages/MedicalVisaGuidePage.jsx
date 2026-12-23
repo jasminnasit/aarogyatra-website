@@ -125,7 +125,7 @@ export default function MedicalVisaGuidePage({ setActivePage, setSelectedSpecial
             <section id="introduction" className="bg-white rounded-3xl p-6 sm:p-10 shadow-xs border border-slate-200/80 space-y-5 scroll-mt-24">
               <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
                 <img
-                  src="/images/medical-visa-for-india.jpg"
+                  src="/images/medical-visa-for-india-v2.jpg"
                   alt="Medical Visa for India: A Guide for International Patients infographic covering updated visa types (M-1, M-3, M-2, M-4, V-1), documents to prepare, application process, and before you travel checklist"
                   className="w-full h-auto object-contain"
                 />

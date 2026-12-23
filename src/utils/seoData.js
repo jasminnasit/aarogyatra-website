@@ -52,7 +52,7 @@ const BLOG_SCHEMAS = {
   '/medical-visa-for-india-international-patients/': {
     headline: 'Medical Visa for India: A Guide for International Patients',
     description: 'Planning medical treatment in India? Understand Medical Visa requirements, documents, application steps and official visa portals before starting your medical journey.',
-    image: `${SITE_URL}/images/medical-visa-for-india.jpg`,
+    image: `${SITE_URL}/images/medical-visa-for-india-v2.jpg`,
     datePublished: '2026-12-23',
     dateModified: '2026-12-23',
     faqs: [
