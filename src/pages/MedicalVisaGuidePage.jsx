@@ -66,9 +66,14 @@ const referenceLinks = [
     linkText: 'Visit e-FRRO portal'
   },
   {
-    label: 'Ministry of Home Affairs — Details of Visa Categories and Medical Visa Provisions',
-    url: 'https://www.mha.gov.in/files/documents/AnnexIIIDetailsofVisas20082020.pdf',
-    linkText: 'View document (PDF)'
+    label: 'Press Information Bureau, Ministry of Home Affairs — Government of India rationalises Indian visa regime (11 November 2026)',
+    url: 'https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2335182&lang=1&reg=3',
+    linkText: 'View official release'
+  },
+  {
+    label: 'Government of India — Official e-Visa portal (current e-M1V, e-M2V, e-M3V and e-M4V validity and eligibility)',
+    url: 'https://indianvisaonline.gov.in/evisa/',
+    linkText: 'Visit e-Visa portal'
   },
   {
     label: 'High Commission of India, Singapore — Visa Services and Medical Visa Information',
@@ -121,7 +126,7 @@ export default function MedicalVisaGuidePage({ setActivePage, setSelectedSpecial
               <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
                 <img
                   src="/images/medical-visa-for-india.jpg"
-                  alt="Medical Visa for India: A Guide for International Patients infographic covering visa types, documents to prepare, application process, and before you travel checklist"
+                  alt="Medical Visa for India: A Guide for International Patients infographic covering updated visa types (M-1, M-3, M-2, M-4, V-1), documents to prepare, application process, and before you travel checklist"
                   className="w-full h-auto object-contain"
                 />
               </div>
@@ -189,48 +194,51 @@ export default function MedicalVisaGuidePage({ setActivePage, setSelectedSpecial
             {/* Section 2 */}
             <section id="visa-types" className="bg-white rounded-3xl p-6 sm:p-10 shadow-xs border border-slate-200/80 space-y-6 scroll-mt-24">
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-outfit">
-                2. Types of Medical Visas Available
+                2. Types of Medical and Visitor Visas for India (Updated December 2026)
               </h2>
 
               <div className="space-y-3">
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-outfit">
-                  Medical Visa (Regular Medical Visa)
+                  Medical Visa – M-1 (non-AYUSH treatment)
                 </h3>
                 <p className="text-slate-700 leading-relaxed">
-                  This visa is intended for foreign nationals travelling to India for medical treatment. Applicants generally need supporting documents from the hospital or treatment centre in India, including the required medical invitation or confirmation documentation.
+                  M-1 is for foreign nationals travelling to India for medical treatment other than treatment under AYUSH systems. Under the revised framework announced on 11 November 2026, M-1 is generally granted for one year with multiple entries. Eligible applicants may use the corresponding e-Medical Visa route, e-M1V, through the official e-Visa portal, which currently displays one-year (365-day) validity from arrival with multiple entries. The regular and electronic application routes remain subject to nationality-specific eligibility and the relevant Indian authorities&apos; instructions.
                 </p>
               </div>
 
               <div className="space-y-3">
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-outfit">
-                  e-Medical Visa
+                  Medical Attendant Visa – M-2 (attendant for M-1)
                 </h3>
                 <p className="text-slate-700 leading-relaxed">
-                  Eligible foreign nationals may be able to apply online through the official Indian e-Visa portal. The facility is subject to nationality-specific eligibility and the conditions displayed on the official portal.
+                  M-2 is for an eligible attendant accompanying a patient holding an M-1 Medical Visa. The corresponding electronic category, e-M2V, is listed on the official e-Visa portal for eligible applicants. The attendant&apos;s application is linked to the patient&apos;s medical visa and must meet the applicable requirements. The official portal states that no more than two e-Medical Attendant Visas may be granted against one e-Medical Visa.
                 </p>
               </div>
 
               <div className="space-y-3">
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-outfit">
-                  Medical Attendant Visa
+                  Medical Visa – M-3 (AYUSH treatment)
                 </h3>
                 <p className="text-slate-700 leading-relaxed">
-                  Patients may need assistance from a family member or attendant during their medical journey. Eligible accompanying persons can apply for a Medical Attendant Visa linked to the patient&apos;s Medical Visa.
+                  M-3 is for foreign nationals travelling to India for treatment under AYUSH systems. Eligible applicants may use the corresponding e-Medical Visa route, e-M3V, through the official e-Visa portal. The portal currently displays one-year (365-day) validity from arrival with multiple entries for this electronic category. Applicants should confirm that the proposed treatment and their nationality qualify under the current M-3/e-M3V instructions.
                 </p>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-outfit">
+                  Medical Attendant Visa – M-4 (attendant for M-3)
+                </h3>
                 <p className="text-slate-700 leading-relaxed">
-                  The number of attendants permitted and the applicable visa conditions depend on the patient&apos;s nationality and visa category.
+                  M-4 is for an eligible attendant accompanying a patient travelling under an M-3 visa for AYUSH treatment. The corresponding electronic category, e-M4V, is listed on the official e-Visa portal for eligible applicants. The attendant&apos;s application is associated with the patient&apos;s M-3 treatment journey and is subject to the applicable nationality, documentation and visa conditions.
                 </p>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-outfit">
+                  Visitor Visa – V-1 (short medical visits)
+                </h3>
                 <p className="text-slate-700 leading-relaxed">
-                  Official portal:{' '}
-                  <a
-                    href="https://indianvisaonline.gov.in/evisa/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-teal-700 hover:text-teal-800 underline decoration-teal-300 underline-offset-4 inline-flex items-center gap-1"
-                  >
-                    <span>indianvisaonline.gov.in/evisa</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  The revised Visitor Visa framework includes eligible short-term medical consultations and short-duration medical treatment under V-1. The Ministry of Home Affairs announcement describes V-1 as a 30-day, multiple-entry visa. It is intended for qualifying short visits and should not be assumed to replace M-1 or M-3 when a patient is travelling to India for planned medical treatment. Applicants should verify whether their purpose and nationality qualify for V-1 before applying.
                 </p>
               </div>
             </section>
@@ -428,6 +436,23 @@ export default function MedicalVisaGuidePage({ setActivePage, setSelectedSpecial
                       </a>
                     </div>
                   </div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+                    <div className="text-sm font-bold text-slate-900 font-outfit">
+                      Medical and Ayush Visa Portal
+                    </div>
+                    <p className="text-sm text-slate-700 leading-relaxed">
+                      This is the Government of India&apos;s portal used by participating hospitals for medical visa pre-validation and the generation of relevant invitation and extension letters.
+                    </p>
+                    <a
+                      href="https://indianfrro.gov.in/frro/medicalvaluetravel"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-800 hover:text-teal-900 underline underline-offset-4"
+                    >
+                      <span>indianfrro.gov.in/frro/medicalvaluetravel</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                   <p className="text-sm text-slate-600 leading-relaxed">
                     Patients can visit these official portals while reading this guide to check nationality eligibility, application instructions, document requirements and the process applicable to their visa category.
                   </p>
@@ -460,7 +485,7 @@ export default function MedicalVisaGuidePage({ setActivePage, setSelectedSpecial
                 6. Can a Family Member Accompany the Patient?
               </h2>
               <p className="text-slate-700 leading-relaxed">
-                Yes. Patients may need emotional and practical support while travelling for treatment.
+                Yes. Eligible attendants may apply for the corresponding Medical Attendant category: M-2 for an M-1 patient, or M-4 for an M-3 AYUSH patient. The e-Visa portal lists e-M2V and e-M4V variants for eligible applicants. The official portal states that no more than two e-Medical Attendant Visas are granted against one e-Medical Visa; other routes or nationalities may have different conditions.
               </p>
               <p className="text-slate-700 leading-relaxed">
                 Eligible family members or attendants can apply for a Medical Attendant Visa, subject to the applicable rules. The number of attendants permitted may depend on the patient&apos;s nationality and visa category.
@@ -695,8 +720,8 @@ export default function MedicalVisaGuidePage({ setActivePage, setSelectedSpecial
                 </h2>
               </div>
               <ul className="space-y-3 text-sm text-slate-700">
-                {referenceLinks.map((ref) => (
-                  <li key={ref.url} className="flex flex-wrap items-center gap-2">
+                {referenceLinks.map((ref, idx) => (
+                  <li key={`${ref.label}-${idx}`} className="flex flex-wrap items-center gap-2">
                     <Globe className="w-4 h-4 text-slate-400 shrink-0" />
                     <span>{ref.label}:</span>
                     <a

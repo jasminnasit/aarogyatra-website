@@ -106,8 +106,8 @@ export function renderSeoHtml(templateHtml, pathname = '/') {
     html = html.replace('</head>', ldScript);
   }
 
-  // Replace root shell with rich semantic crawler content (React hydrates/replaces on client)
-  html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<script type="module")/, `${buildCrawlerFallbackHtml(seo, canonical)}\n    `);
+  // Replace root shell with rich semantic crawler content (React replaces on client mount)
+  html = html.replace(/<div id="root">[\s\S]*?<\/div>/, buildCrawlerFallbackHtml(seo, canonical));
 
   return html;
 }

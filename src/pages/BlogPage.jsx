@@ -11,7 +11,7 @@ const blogPosts = [
       'Planning medical treatment in India? Understand Medical Visa requirements, documents, application steps and official visa portals before starting your medical journey.',
     image: '/images/medical-visa-for-india.jpg',
     imageAlt:
-      'Medical Visa for India: A Guide for International Patients infographic covering visa types, documents to prepare, application process, and before you travel checklist'
+      'Medical Visa for India: A Guide for International Patients infographic covering updated visa types (M-1, M-3, M-2, M-4, V-1), documents to prepare, application process, and before you travel checklist'
   },
   {
     id: 'medical-treatment-cost-india',

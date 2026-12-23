@@ -183,7 +183,7 @@ export const ROUTE_SEO_MAP = {
     title: 'Medical Visa for India: Requirements, Documents and Application Process',
     description: 'Planning medical treatment in India? Understand Medical Visa requirements, documents, application steps and official visa portals before starting your medical journey.',
     h1: 'Medical Visa for India: A Guide for International Patients',
-    intro: 'Understand Medical Visa types, required documents, step-by-step application process, attendant visas, visa extensions and official Government of India portals.',
+    intro: 'Updated December 2026 guide covering M-1, M-2, M-3, M-4 and V-1 visa categories (e-M1V/e-M2V/e-M3V/e-M4V), required documents, step-by-step application process, visa extensions and official Government of India portals.',
     image: BLOG_SCHEMAS['/medical-visa-for-india-international-patients/'].image,
     breadcrumb: 'Medical Visa Guide',
     parentBreadcrumb: { name: 'Blog', url: `${SITE_URL}/blog/` },
