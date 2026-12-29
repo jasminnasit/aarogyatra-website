@@ -598,12 +598,21 @@ export function buildStructuredData(pathname = '/') {
     });
   }
 
-  // BlogPosting schema for blog articles (with E-E-A-T reviewer attribution)
+  // BlogPosting schema for blog articles (with valid WebPage.reviewedBy E-E-A-T attribution)
   if (seo.blog) {
+    graph.push({
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: seo.blog.headline,
+      reviewedBy: [DR_DHYANI_REF, DR_NENSI_REF],
+      lastReviewed: seo.blog.dateModified,
+      inLanguage: 'en'
+    });
     graph.push({
       '@type': 'BlogPosting',
       '@id': `${canonical}#article`,
-      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      mainEntityOfPage: { '@id': `${canonical}#webpage` },
       isPartOf: {
         '@type': 'Blog',
         '@id': `${SITE_URL}/blog/#blog`,
@@ -623,7 +632,6 @@ export function buildStructuredData(pathname = '/') {
       datePublished: seo.blog.datePublished,
       dateModified: seo.blog.dateModified,
       author: ORG_REF,
-      reviewedBy: [DR_DHYANI_REF, DR_NENSI_REF],
       publisher: ORG_REF,
       about: ORG_REF,
       inLanguage: 'en'

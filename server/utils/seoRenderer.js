@@ -61,35 +61,38 @@ function buildCrawlerFallbackHtml(seo, canonical) {
       : '';
 
   return `<div id="root">
-      <main style="max-width:960px;margin:0 auto;padding:2rem 1.25rem;font-family:Inter,system-ui,sans-serif;color:#0f172a;line-height:1.6">
-        <p style="font-size:0.875rem;font-weight:700;color:#0f766e">Aarogyatra Global Care LLP</p>
-        <h1>${escapeHtml(seo.h1)}</h1>
-        ${bylineHtml}
-        <p>${escapeHtml(seo.intro)}</p>
-        ${sectionsHtml}
-        ${specCondHtml}
-        ${specProcHtml}
-        ${specIncHtml}
-        ${faqHtml}
-        <nav aria-label="Primary links">
-          <a href="/">Home</a> |
-          <a href="/treatments/">Treatments</a> |
-          <a href="/hospitals-packages/">Hospitals &amp; Packages</a> |
-          <a href="/patient-journey/">Patient Journey</a> |
-          <a href="/blog/">Blog</a> |
-          <a href="/medical-tourism-india-guide/">Medical Tourism Guide</a> |
-          <a href="/why-international-patients-choose-india-for-medical-treatment/">Why Choose India</a> |
-          <a href="/medical-treatment-cost-in-india-international-patients/">Treatment Cost Guide</a> |
-          <a href="/medical-visa-for-india-international-patients/">Medical Visa Guide</a> |
-          <a href="/faqs/">FAQs</a> |
-          <a href="/about-us/">About Us</a> |
-          <a href="/contact/">Contact</a>
-        </nav>
-        <footer>
-          <p style="font-size:0.8rem;color:#475569">Aarogyatra Global Care LLP · LLPIN ACZ-7789 · Modasa, Sabarkantha, Gujarat, India · +91 74339 28339 · connect@aarogyatraglobalcare.com</p>
-          <p style="font-size:0.75rem;color:#64748b">Canonical: ${escapeHtml(canonical)}</p>
-        </footer>
-      </main>
+      <div style="min-height:100vh;display:flex;flex-direction:column;background:#f8fafc">
+        <div style="height:80px;border-bottom:1px solid #e2e8f0;background:#ffffff"></div>
+        <main style="flex:1;max-width:80rem;width:100%;margin:0 auto;padding:5rem 2rem 3rem;font-family:Inter,system-ui,sans-serif;color:#0f172a;line-height:1.6">
+          <p style="font-size:0.875rem;font-weight:700;color:#0f766e">Aarogyatra Global Care LLP</p>
+          <h1 style="font-size:clamp(2rem,4vw,3.25rem);font-weight:800;line-height:1.15;margin:0.75rem 0 1rem">${escapeHtml(seo.h1)}</h1>
+          ${bylineHtml}
+          <p style="max-width:42rem">${escapeHtml(seo.intro)}</p>
+          ${sectionsHtml}
+          ${specCondHtml}
+          ${specProcHtml}
+          ${specIncHtml}
+          ${faqHtml}
+          <nav aria-label="Primary links">
+            <a href="/">Home</a> |
+            <a href="/treatments/">Treatments</a> |
+            <a href="/hospitals-packages/">Hospitals &amp; Packages</a> |
+            <a href="/patient-journey/">Patient Journey</a> |
+            <a href="/blog/">Blog</a> |
+            <a href="/medical-tourism-india-guide/">Medical Tourism Guide</a> |
+            <a href="/why-international-patients-choose-india-for-medical-treatment/">Why Choose India</a> |
+            <a href="/medical-treatment-cost-in-india-international-patients/">Treatment Cost Guide</a> |
+            <a href="/medical-visa-for-india-international-patients/">Medical Visa Guide</a> |
+            <a href="/faqs/">FAQs</a> |
+            <a href="/about-us/">About Us</a> |
+            <a href="/contact/">Contact</a>
+          </nav>
+          <footer>
+            <p style="font-size:0.8rem;color:#475569">Aarogyatra Global Care LLP · LLPIN ACZ-7789 · Modasa, Sabarkantha, Gujarat, India · +91 74339 28339 · connect@aarogyatraglobalcare.com</p>
+            <p style="font-size:0.75rem;color:#64748b">Canonical: ${escapeHtml(canonical)}</p>
+          </footer>
+        </main>
+      </div>
     </div>`;
 }
 

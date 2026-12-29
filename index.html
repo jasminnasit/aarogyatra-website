@@ -90,10 +90,12 @@
     <meta name="twitter:image" content="https://www.aarogyatraglobalcare.com/og-image.jpg" />
     <meta name="twitter:image:alt" content="Aarogyatra Global Care — Your journey to better health" />
 
-    <!-- Resource Hints & Google Fonts (no inline onload attr, which CSP script-src-attr 'none' blocks) -->
+    <!-- Resource Hints & CSP-Safe Non-Blocking Google Fonts (no inline onload attr) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap">
+    <link id="gf-css" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" media="print">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
+    <script>(function(){var l=document.getElementById('gf-css');if(!l)return;function s(){l.media='all';}if(l.sheet)s();else l.addEventListener('load',s);})();</script>
 
     <!-- Structured Data (JSON-LD): Global Organization, Founders & WebSite -->
     <script id="global-jsonld" type="application/ld+json">
