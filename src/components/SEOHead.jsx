@@ -13,8 +13,18 @@ export function getMetaForRoute(page, specialtyId) {
     description: seo.description,
     canonical: getCanonicalUrl(page, specialtyId),
     image: seo.image,
+    imageWidth: seo.imageWidth,
+    imageHeight: seo.imageHeight,
+    imageType: seo.imageType || 'image/jpeg',
+    imageAlt: seo.imageAlt || seo.title,
+    ogType: seo.ogType || 'website',
     robots: seo.robots || 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
   };
+}
+
+function setMeta(selector, value, attr = 'content') {
+  const el = document.querySelector(selector);
+  if (el && value) el.setAttribute(attr, value);
 }
 
 export default function SEOHead({ page, specialtyId }) {
@@ -25,18 +35,12 @@ export default function SEOHead({ page, specialtyId }) {
     document.title = currentMeta.title;
 
     // Update Meta Description, Title & Robots
-    const descMeta = document.querySelector('meta[name="description"]');
-    if (descMeta) descMeta.setAttribute('content', currentMeta.description);
-
-    const titleMeta = document.querySelector('meta[name="title"]');
-    if (titleMeta) titleMeta.setAttribute('content', currentMeta.title);
-
-    const robotsMeta = document.querySelector('meta[name="robots"]');
-    if (robotsMeta) robotsMeta.setAttribute('content', currentMeta.robots);
+    setMeta('meta[name="description"]', currentMeta.description);
+    setMeta('meta[name="title"]', currentMeta.title);
+    setMeta('meta[name="robots"]', currentMeta.robots);
 
     // Update Canonical Link
-    const canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (canonicalLink) canonicalLink.setAttribute('href', currentMeta.canonical);
+    setMeta('link[rel="canonical"]', currentMeta.canonical, 'href');
 
     // Update per-route Hreflang links (skip on /admin)
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
@@ -51,30 +55,32 @@ export default function SEOHead({ page, specialtyId }) {
     }
 
     // Update Open Graph Tags
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', currentMeta.title);
+    setMeta('meta[property="og:type"]', currentMeta.ogType);
+    setMeta('meta[property="og:title"]', currentMeta.title);
+    setMeta('meta[property="og:description"]', currentMeta.description);
+    setMeta('meta[property="og:url"]', currentMeta.canonical);
+    setMeta('meta[property="og:image"]', currentMeta.image);
+    setMeta('meta[property="og:image:type"]', currentMeta.imageType);
+    setMeta('meta[property="og:image:alt"]', currentMeta.imageAlt);
 
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', currentMeta.description);
-
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', currentMeta.canonical);
-
-    const ogImage = document.querySelector('meta[property="og:image"]');
-    if (ogImage && currentMeta.image) ogImage.setAttribute('content', currentMeta.image);
+    document.querySelectorAll('meta[property="og:image:width"], meta[property="og:image:height"]').forEach((el) => el.remove());
+    if (currentMeta.imageWidth && currentMeta.imageHeight) {
+      const wMeta = document.createElement('meta');
+      wMeta.setAttribute('property', 'og:image:width');
+      wMeta.setAttribute('content', String(currentMeta.imageWidth));
+      const hMeta = document.createElement('meta');
+      hMeta.setAttribute('property', 'og:image:height');
+      hMeta.setAttribute('content', String(currentMeta.imageHeight));
+      document.head.appendChild(wMeta);
+      document.head.appendChild(hMeta);
+    }
 
     // Update Twitter Card Tags
-    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.setAttribute('content', currentMeta.title);
-
-    const twitterDesc = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDesc) twitterDesc.setAttribute('content', currentMeta.description);
-
-    const twitterUrl = document.querySelector('meta[name="twitter:url"]');
-    if (twitterUrl) twitterUrl.setAttribute('content', currentMeta.canonical);
-
-    const twitterImage = document.querySelector('meta[name="twitter:image"]');
-    if (twitterImage && currentMeta.image) twitterImage.setAttribute('content', currentMeta.image);
+    setMeta('meta[name="twitter:title"]', currentMeta.title);
+    setMeta('meta[name="twitter:description"]', currentMeta.description);
+    setMeta('meta[name="twitter:url"]', currentMeta.canonical);
+    setMeta('meta[name="twitter:image"]', currentMeta.image);
+    setMeta('meta[name="twitter:image:alt"]', currentMeta.imageAlt);
 
     // Inject/update page-specific JSON-LD schema (AEO / GEO)
     const existingLd = document.getElementById('route-jsonld');

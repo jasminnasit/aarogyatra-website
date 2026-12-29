@@ -1,5 +1,6 @@
 # Robots.txt for Aarogyatra Global Care
 # https://www.aarogyatraglobalcare.com
+# Updated per RFC 9309: named groups override *, so Disallow rules are repeated in each group.
 
 User-agent: *
 Allow: /
@@ -29,28 +30,40 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-# AI Assistants & Search Engines (GEO & AEO Discovery Enabled)
-User-agent: GPTBot
-Allow: /
-Disallow: /admin/
-Disallow: /api/
-
-User-agent: ChatGPT-User
-Allow: /
-Disallow: /admin/
-Disallow: /api/
-
+# AI Search & Citation Crawlers (search citability)
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-User-agent: ClaudeBot
+User-agent: Claude-SearchBot
 Allow: /
 Disallow: /admin/
 Disallow: /api/
 
 User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# User-Triggered AI Browsing Agents (note: some may bypass robots.txt; /admin/ & /api/ are auth-protected)
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# AI Model Training Crawlers (separate from search indexing/citability)
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ClaudeBot
 Allow: /
 Disallow: /admin/
 Disallow: /api/
@@ -66,11 +79,6 @@ Disallow: /admin/
 Disallow: /api/
 
 User-agent: Amazonbot
-Allow: /
-Disallow: /admin/
-Disallow: /api/
-
-User-agent: anthropic-ai
 Allow: /
 Disallow: /admin/
 Disallow: /api/

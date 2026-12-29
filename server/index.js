@@ -44,6 +44,8 @@ app.use(
       }
     },
     frameguard: { action: 'sameorigin' },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+    dnsPrefetchControl: { allow: true },
     strictTransportSecurity: {
       maxAge: 31536000,
       includeSubDomains: true,

@@ -114,6 +114,12 @@ export default function MedicalVisaGuidePage({ setActivePage, setSelectedSpecial
           <p className="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-normal">
             Understand the application process, required documents, visa types and official Indian visa portals
           </p>
+          <p className="text-xs sm:text-sm text-teal-200/90 pt-1">
+            Published <time dateTime="2026-12-23">23 Dec 2026</time> · Reviewed by{' '}
+            <a href={getPathForRoute('about-us')} onClick={(e) => handlePageNav(e, 'about-us')} className="underline decoration-teal-400/60 underline-offset-2 hover:text-white">
+              Dr. Dhyani Rathi &amp; Dr. Nensi Savani
+            </a>
+          </p>
         </div>
       </header>
 
@@ -127,7 +133,10 @@ export default function MedicalVisaGuidePage({ setActivePage, setSelectedSpecial
                 <img
                   src="/images/medical-visa-for-india-v2.jpg"
                   alt="Medical Visa for India: A Guide for International Patients infographic covering updated visa types (M-1, M-3, M-2, M-4, V-1), documents to prepare, application process, and before you travel checklist"
+                  width="1600"
+                  height="900"
                   className="w-full h-auto object-contain"
+                  decoding="async"
                 />
               </div>
 

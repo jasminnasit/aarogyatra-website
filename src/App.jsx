@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -16,11 +16,12 @@ import WhyChooseIndiaPage from './pages/WhyChooseIndiaPage';
 import MedicalTreatmentCostPage from './pages/MedicalTreatmentCostPage';
 import MedicalVisaGuidePage from './pages/MedicalVisaGuidePage';
 import BlogPage from './pages/BlogPage';
-import AdminPage from './pages/AdminPage';
 import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
 import SEOHead from './components/SEOHead';
 import { getPathForRoute, resolveRouteFromLocation } from './utils/routes';
+
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 
 export default function App() {
   const initialResolved = resolveRouteFromLocation();
@@ -90,7 +91,15 @@ export default function App() {
     return (
       <>
         <SEOHead page="admin" specialtyId={null} />
-        <AdminPage />
+        <Suspense
+          fallback={
+            <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600 text-sm font-medium">
+              Loading admin console…
+            </div>
+          }
+        >
+          <AdminPage />
+        </Suspense>
       </>
     );
   }

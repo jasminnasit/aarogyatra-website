@@ -78,6 +78,12 @@ export default function MedicalTourismGuidePage({ setActivePage, setSelectedSpec
           <p className="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-normal">
             An informative guide for patients exploring healthcare options in India
           </p>
+          <p className="text-xs sm:text-sm text-teal-200/90 pt-1">
+            Published <time dateTime="2026-11-29">29 Nov 2026</time> · Updated <time dateTime="2026-12-09">9 Dec 2026</time> · Reviewed by{' '}
+            <a href={getPathForRoute('about-us')} onClick={(e) => handlePageNav(e, 'about-us')} className="underline decoration-teal-400/60 underline-offset-2 hover:text-white">
+              Dr. Dhyani Rathi &amp; Dr. Nensi Savani
+            </a>
+          </p>
         </div>
       </header>
 
@@ -130,8 +136,11 @@ export default function MedicalTourismGuidePage({ setActivePage, setSelectedSpec
             <img
               src="/images/medical-tourism-india-overview.jpg"
               alt="Medical Tourism in India: A Simple Guide for International Patients infographic covering 2025 arrivals, why choose India, key treatments, and the 6-step medical journey"
+              width="1024"
+              height="682"
               className="w-full h-auto object-contain"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
             />
           </div>
         </section>
@@ -326,10 +335,13 @@ export default function MedicalTourismGuidePage({ setActivePage, setSelectedSpec
           </p>
           <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
             <img
-              src="/images/medical-tourism-india-journey.png"
+              src="/images/medical-tourism-india-journey.jpg"
               alt="Infographic summarising the medical treatment journey in India from initial enquiry to treatment and follow-up care"
+              width="1400"
+              height="716"
               className="w-full h-auto object-contain"
               loading="lazy"
+              decoding="async"
             />
           </div>
           <p className="text-slate-700 leading-relaxed">

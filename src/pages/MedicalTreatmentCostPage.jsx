@@ -76,6 +76,12 @@ export default function MedicalTreatmentCostPage({ setActivePage, setSelectedSpe
           <p className="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-normal">
             What hospital estimates include, extra expenses to plan for, and questions to ask before travelling
           </p>
+          <p className="text-xs sm:text-sm text-teal-200/90 pt-1">
+            Published <time dateTime="2026-12-09">9 Dec 2026</time> · Reviewed by{' '}
+            <a href={getPathForRoute('about-us')} onClick={(e) => handlePageNav(e, 'about-us')} className="underline decoration-teal-400/60 underline-offset-2 hover:text-white">
+              Dr. Dhyani Rathi &amp; Dr. Nensi Savani
+            </a>
+          </p>
         </div>
       </header>
 
@@ -89,7 +95,10 @@ export default function MedicalTreatmentCostPage({ setActivePage, setSelectedSpe
                 <img
                   src="/images/medical-treatment-cost-india.jpg"
                   alt="Cost of Medical Treatment in India: What International Patients Should Know infographic showing the pre-travel budget checklist including hospital care, travel, stay, companion, and contingency, and how Aarogyatra Global Care helps"
+                  width="1024"
+                  height="576"
                   className="w-full h-auto object-contain"
+                  decoding="async"
                 />
               </div>
 

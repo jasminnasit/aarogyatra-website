@@ -10,6 +10,8 @@ const blogPosts = [
     description:
       'Planning medical treatment in India? Understand Medical Visa requirements, documents, application steps and official visa portals before starting your medical journey.',
     image: '/images/medical-visa-for-india-v2.jpg',
+    width: 1600,
+    height: 900,
     imageAlt:
       'Medical Visa for India: A Guide for International Patients infographic covering updated visa types (M-1, M-3, M-2, M-4, V-1), documents to prepare, application process, and before you travel checklist'
   },
@@ -20,6 +22,8 @@ const blogPosts = [
     description:
       'Understand medical treatment costs in India, what hospital estimates may include, extra expenses to plan for, and questions to ask before travelling.',
     image: '/images/medical-treatment-cost-india.jpg',
+    width: 1024,
+    height: 576,
     imageAlt:
       'Cost of Medical Treatment in India: What International Patients Should Know infographic showing pre-travel budget checklist and how Aarogyatra Global Care helps'
   },
@@ -30,6 +34,8 @@ const blogPosts = [
     description:
       'Explore why international patients consider India for medical treatment, including specialist consultations, private hospitals, quality standards, cost planning and patient support.',
     image: '/images/why-international-patients-choose-india.jpg',
+    width: 1024,
+    height: 682,
     imageAlt:
       'Why Do International Patients Choose India for Medical Treatment infographic covering specialists, private hospitals, NABH and JCI quality standards, costs, and teleconsultation'
   },
@@ -40,6 +46,8 @@ const blogPosts = [
     description:
       'Explore medical tourism in India, treatment options, hospitals, costs and medical travel assistance for international patients.',
     image: '/images/medical-tourism-india-overview.jpg',
+    width: 1024,
+    height: 682,
     imageAlt:
       'Medical Tourism in India: A Simple Guide for International Patients infographic covering 2025 arrivals, why choose India, key treatments, and the 6-step medical journey'
   }
@@ -85,8 +93,11 @@ export default function BlogPage({ setActivePage }) {
                 <img
                   src={post.image}
                   alt={post.imageAlt}
+                  width={post.width}
+                  height={post.height}
                   className="w-full h-full object-contain hover:scale-[1.02] transition-transform duration-300"
                   loading="lazy"
+                  decoding="async"
                 />
               </a>
               <div className="p-6 sm:p-8 flex flex-col flex-grow space-y-4">

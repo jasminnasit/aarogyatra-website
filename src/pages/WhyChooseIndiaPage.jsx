@@ -90,6 +90,12 @@ export default function WhyChooseIndiaPage({ setActivePage, setSelectedSpecialty
           <p className="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-normal">
             Specialist consultations, private hospitals, quality standards, cost planning and international patient support
           </p>
+          <p className="text-xs sm:text-sm text-teal-200/90 pt-1">
+            Published <time dateTime="2026-12-09">9 Dec 2026</time> · Reviewed by{' '}
+            <a href={getPathForRoute('about-us')} onClick={(e) => handlePageNav(e, 'about-us')} className="underline decoration-teal-400/60 underline-offset-2 hover:text-white">
+              Dr. Dhyani Rathi &amp; Dr. Nensi Savani
+            </a>
+          </p>
         </div>
       </header>
 
@@ -103,7 +109,10 @@ export default function WhyChooseIndiaPage({ setActivePage, setSelectedSpecialty
                 <img
                   src="/images/why-international-patients-choose-india.jpg"
                   alt="Why Do International Patients Choose India for Medical Treatment infographic highlighting experienced specialists, world-class private hospitals, NABH and JCI quality standards, cost-effective treatment options, teleconsultation before travel, and how Aarogyatra Global Care helps"
+                  width="1024"
+                  height="682"
                   className="w-full h-auto object-contain"
+                  decoding="async"
                 />
               </div>
 

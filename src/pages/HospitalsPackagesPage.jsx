@@ -60,9 +60,9 @@ export default function HospitalsPackagesPage({ setActivePage }) {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-slate-900 font-outfit">
+                  <h2 className="text-xl font-bold text-slate-900 font-outfit">
                     {cat.title}
-                  </h3>
+                  </h2>
                   <p className="text-sm text-slate-600 leading-relaxed font-normal">
                     {cat.desc}
                   </p>
@@ -86,9 +86,9 @@ export default function HospitalsPackagesPage({ setActivePage }) {
       {/* CTA Box */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-teal-50 border border-teal-200 rounded-3xl p-8 text-center space-y-4">
-          <h3 className="text-2xl font-bold text-slate-900 font-outfit">
+          <h2 className="text-2xl font-bold text-slate-900 font-outfit">
             Tell us your target budget - we will build a package to fit
-          </h3>
+          </h2>
           <p className="text-slate-600 text-sm max-w-xl mx-auto">
             Treatment, hospital stay, local travel, and family accommodation - all planned around your budget.
           </p>

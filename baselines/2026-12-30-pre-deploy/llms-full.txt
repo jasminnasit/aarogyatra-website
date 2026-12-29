@@ -1,0 +1,50 @@
+# Aarogyatra Global Care LLP — Full Site Context & Answer Engine Reference
+
+## Organization Identity
+- **Legal Name**: Aarogyatra Global Care LLP
+- **LLPIN**: ACZ-7789
+- **Registered Office**: Modasa, Sabarkantha, Gujarat, India
+- **Primary Service Region**: Ahmedabad, Surat, and Vadodara, Gujarat, India (serving international patients worldwide)
+- **Website**: https://www.aarogyatraglobalcare.com/
+- **WhatsApp / Phone**: +91 74339 28339
+- **Email**: connect@aarogyatraglobalcare.com
+- **Role**: Medical travel facilitator (non-clinical coordination). All diagnoses, clinical opinions, treatments, surgeries, and hospital billing are provided independently by partner hospitals and their licensed physicians.
+
+## Medical Specialties & Clean URLs
+1. **Cardiac Care** — https://www.aarogyatraglobalcare.com/cardiac-treatment-in-india/
+   Coronary artery bypass (CABG), angioplasty and stenting, valve replacement/repair, pacemaker care, and cardiovascular consultations.
+2. **Orthopaedics & Joint Replacement** — https://www.aarogyatraglobalcare.com/orthopaedic-treatment-in-india/
+   Total knee replacement, total hip replacement, spine surgery, arthroscopy, and trauma care.
+3. **Cancer Care (Oncology)** — https://www.aarogyatraglobalcare.com/cancer-treatment-in-india/
+   Surgical oncology, chemotherapy, radiation therapy, and multidisciplinary specialist coordination.
+4. **Kidney & Urology** — https://www.aarogyatraglobalcare.com/kidney-urology-treatment-in-india/
+   Kidney stone laser procedures, prostate surgery, nephrology, and urological care coordination.
+5. **General & Advanced Surgery** — https://www.aarogyatraglobalcare.com/general-surgery-in-india/
+   Laparoscopic hernia repair, gallbladder removal, gastrointestinal surgery, and minimally invasive procedures.
+6. **Dentistry** — https://www.aarogyatraglobalcare.com/dentistry-treatment-in-india/
+   Dental implants, crowns, root canal therapy, and restorative dental procedures.
+7. **Cosmetology & Aesthetics** — https://www.aarogyatraglobalcare.com/cosmetology-aesthetics-in-india/
+   Dermatology, aesthetic treatments, and reconstructive procedures.
+
+## Published Patient Guides (Blog)
+- **Blog Hub**: https://www.aarogyatraglobalcare.com/blog/
+- **Blog 01 — Medical Tourism in India: A Complete Guide for International Patients**: https://www.aarogyatraglobalcare.com/medical-tourism-india-guide/
+  Covers Government of India 2025 medical-purpose arrival figures (507,244 arrivals), key specialities, how to choose a hospital, understanding treatment costs, journey planning, the role of a medical travel facilitator, and FAQs.
+- **Blog 02 — Why Do International Patients Choose India for Medical Treatment?**: https://www.aarogyatraglobalcare.com/why-international-patients-choose-india-for-medical-treatment/
+  Covers medical specialities, pre-travel online specialist consultations (noting preliminary plans may be revised after in-person assessment), NABH and JCI quality standards (explaining they do not guarantee outcomes), cost variability, and international patient support.
+- **Blog 03 — Cost of Medical Treatment in India: What International Patients Should Know**: https://www.aarogyatraglobalcare.com/medical-treatment-cost-in-india-international-patients/
+  Covers what hospital treatment estimates may include, outside expenses (flights, stay, meals, companion, visa, contingency), why final bills can differ from initial estimates, a 7-question quote comparison checklist, pre-travel budget categories, and insurance/payment questions.
+- **Blog 04 — Medical Visa for India: A Guide for International Patients**: https://www.aarogyatraglobalcare.com/medical-visa-for-india-international-patients/
+  Updated December 2026 guide covering the revised Indian visa framework (announced 11 November 2026): M-1/e-M1V (non-AYUSH treatment), M-2/e-M2V (attendant for M-1), M-3/e-M3V (AYUSH treatment), M-4/e-M4V (attendant for M-3), and V-1 (30-day short medical visits); patient and attendant documents; 5-step application process including Medical and Ayush Visa Portal; processing time factors; visa extensions via FRRO/e-FRRO; pre-travel checklist; FAQs; and official Government of India portals.
+
+## Core Frequently Asked Questions
+- **How can international patients explore treatment in India?** Contact Aarogyatra Global Care with details of the treatment being explored to coordinate enquiries with relevant accredited hospitals.
+- **Are preliminary plans and estimates final?** No. A preliminary treatment plan and written estimate are based on initial records and may change after in-person examination or additional investigations.
+- **What do NABH and JCI mean?** NABH (National Accreditation Board for Hospitals & Healthcare Providers) and JCI (Joint Commission International) are healthcare accreditation programmes covering quality and patient safety standards. Accreditation does not guarantee a particular clinical outcome.
+- **How do I share medical reports securely?** Contact the Aarogyatra team first for guidance on the secure sharing channel. Do not upload sensitive medical records into a standard public contact form.
+- **Are flights and accommodation included in hospital estimates?** Typically separate; confirm in writing what is included in any hospital estimate or coordination arrangement.
+
+## Legal & Policies
+- Privacy Policy: https://www.aarogyatraglobalcare.com/privacy-policy/
+- Terms of Service: https://www.aarogyatraglobalcare.com/terms-of-service/
+- Medical Disclaimer: https://www.aarogyatraglobalcare.com/medical-disclaimer/

@@ -305,6 +305,10 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                 <img
                   src={treatment.heroImage}
                   alt={`${treatment.pageTitle || treatment.title} - ${treatment.tagline}`}
+                  width="640"
+                  height="352"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
