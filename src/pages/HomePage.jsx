@@ -7,53 +7,55 @@ import {
 import TrustStrip from '../components/TrustStrip';
 import { treatmentsData } from '../data/treatmentsData';
 import { getPathForRoute } from '../utils/routes';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
+  const { t } = useLanguage();
   const steps = [
     {
       num: "01",
-      title: "Send us your reports",
-      desc: "On WhatsApp or through the form below. Free, and completely confidential.",
+      title: t.how.s1Title,
+      desc: t.how.s1Desc,
       icon: FileText
     },
     {
       num: "02",
-      title: "We find the right hospital for you",
-      desc: "Our specialised medical team studies your reports and matches you with the right hospital and specialist in India. Clear answers within 48 hours.",
+      title: t.how.s2Title,
+      desc: t.how.s2Desc,
       icon: CalendarCheck
     },
     {
       num: "03",
-      title: "We arrange everything",
-      desc: "Medical visa, flights, hospital admission, your stay, your food, your family - all handled.",
+      title: t.how.s3Title,
+      desc: t.how.s3Desc,
       icon: Plane
     },
     {
       num: "04",
-      title: "We stay with you for 4 weeks",
-      desc: "Back home, we're still one message away - simple WhatsApp check-ins for four weeks until you're properly back on your feet.",
+      title: t.how.s4Title,
+      desc: t.how.s4Desc,
       icon: HeartHandshake
     }
   ];
 
   const hospitalCategoryCards = [
     {
-      title: "Accredited Hospitals",
-      desc: "India's NABH and JCI accredited hospitals, for patients who want the highest recognised clinical and safety standards.",
+      title: t.hosp.c1Title,
+      desc: t.hosp.c1Desc,
       icon: Award,
-      badge: "NABH & JCI Standard"
+      badge: t.hosp.c1Badge
     },
     {
-      title: "Hospitals of Every Category",
-      desc: "Trusted multi-specialty and specialty hospitals across India, carefully selected by our doctors for quality of care and successful outcomes.",
+      title: t.hosp.c2Title,
+      desc: t.hosp.c2Desc,
       icon: Building2,
-      badge: "Wide Hospital Network"
+      badge: t.hosp.c2Badge
     },
     {
-      title: "Packages for Your Budget",
-      desc: "Tell us your budget and we will build a package around it: treatment, stay and travel, planned to fit your financial comfort.",
+      title: t.hosp.c3Title,
+      desc: t.hosp.c3Desc,
       icon: DollarSign,
-      badge: "Custom Budget Fit"
+      badge: t.hosp.c3Badge
     }
   ];
 
@@ -79,19 +81,19 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
               
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 text-teal-300 text-xs font-semibold tracking-wide shadow-md">
                 <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-                <span>Specialised Medical Team • India's NABH & JCI Accredited Hospitals</span>
+                <span>{t.hero.badge}</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] font-outfit">
-                Medical Treatment in India for International Patients
+                {t.hero.h1}
               </h1>
 
               <p className="text-lg sm:text-xl font-semibold text-teal-800 leading-snug max-w-2xl mx-auto lg:mx-0">
-                From finding the right healthcare options to planning your journey, we're here to guide you at every step.
+                {t.hero.lead}
               </p>
 
               <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Aarogyatra Global Care helps international patients explore treatment options in India and connect with suitable hospitals and healthcare professionals. From coordinating medical records and hospital communication to appointments, treatment estimates, travel and accommodation arrangements, our team supports you through the key steps of your healthcare journey.
+                {t.hero.body}
               </p>
 
               {/* Action Buttons */}
@@ -102,7 +104,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                   className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 text-white font-bold text-base rounded-2xl shadow-lg shadow-teal-600/30 hover:shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2"
                 >
                   <Stethoscope className="w-5 h-5" />
-                  <span>Explore Treatment Options</span>
+                  <span>{t.hero.ctaPrimary}</span>
                 </a>
 
                 <a
@@ -112,7 +114,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                   className="w-full sm:w-auto px-8 py-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base rounded-2xl shadow-lg shadow-emerald-700/25 transition-all active:scale-95 flex items-center justify-center gap-2"
                 >
                   <MessageCircle className="w-5 h-5 fill-white/20" />
-                  <span>Talk to Our Patient Support Team</span>
+                  <span>{t.hero.ctaSecondary}</span>
                 </a>
               </div>
 
@@ -128,7 +130,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                 </div>
                 <div>
                   <span className="font-bold text-slate-900">Dr. Dhyani Rathi (BHMS, MHA, FMC) & Dr. Nensi Savani (BDS, MHA)</span>
-                  <p className="text-slate-500">Co-Founders & Managing Directors</p>
+                  <p className="text-slate-500">{t.hero.foundersRole}</p>
                 </div>
               </div>
 
@@ -142,8 +144,8 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                   
                   <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-teal-700">Aarogyatra Promise</span>
-                      <h2 className="text-xl font-bold text-slate-900 font-outfit">Healthcare Travel You Can Trust</h2>
+                      <span className="text-xs font-bold uppercase tracking-wider text-teal-700">{t.hero.promiseEyebrow}</span>
+                      <h2 className="text-xl font-bold text-slate-900 font-outfit">{t.hero.promiseTitle}</h2>
                     </div>
                     <span className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
                       <ShieldCheck className="w-6 h-6" />
@@ -153,22 +155,22 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                   <div className="space-y-4 text-sm text-slate-600">
                     <div className="flex items-start gap-3">
                       <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                      <span><strong>Specialised Doctor Review:</strong> Clinical reports studied & matched with top specialists.</span>
+                      <span><strong>{t.hero.promise1Title}</strong> {t.hero.promise1Desc}</span>
                     </div>
 
                     <div className="flex items-start gap-3">
                       <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                      <span><strong>Budget & Hospital Options:</strong> NABH/JCI accredited & trusted hospitals for every budget.</span>
+                      <span><strong>{t.hero.promise2Title}</strong> {t.hero.promise2Desc}</span>
                     </div>
 
                     <div className="flex items-start gap-3">
                       <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                      <span><strong>All-Inclusive Support:</strong> Visa, flights, hotel, food & attendant family support handled.</span>
+                      <span><strong>{t.hero.promise3Title}</strong> {t.hero.promise3Desc}</span>
                     </div>
 
                     <div className="flex items-start gap-3">
                       <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
-                      <span><strong>4 Weeks of Aftercare:</strong> Simple WhatsApp check-ins until properly back on your feet.</span>
+                      <span><strong>{t.hero.promise4Title}</strong> {t.hero.promise4Desc}</span>
                     </div>
                   </div>
 
@@ -177,7 +179,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                       onClick={() => { setActivePage('free-opinion'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                       className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2"
                     >
-                      <span>Upload Reports For Free Opinion</span>
+                      <span>{t.hero.promiseCta}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -197,13 +199,13 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
       <section id="how-it-works-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
-            Seamless Patient Journey
+            {t.how.badge}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-outfit mt-3">
-            How It Works
+            {t.how.title}
           </h2>
           <p className="text-slate-600 mt-2 text-base">
-            From your first message to your full recovery back home, our specialized team takes care of everything.
+            {t.how.sub}
           </p>
         </div>
 
@@ -244,7 +246,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
             onClick={(e) => { e.preventDefault(); setActivePage('patient-journey'); }}
             className="inline-flex items-center gap-1.5 text-teal-700 hover:text-teal-800 underline decoration-teal-500/50 underline-offset-4"
           >
-            <span>Explore Your Treatment Journey</span>
+            <span>{t.how.linkJourney}</span>
             <ArrowRight className="w-4 h-4" />
           </a>
           <span className="text-slate-300" aria-hidden="true">|</span>
@@ -253,7 +255,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
             onClick={(e) => { e.preventDefault(); setActivePage('faqs'); }}
             className="inline-flex items-center gap-1.5 text-teal-700 hover:text-teal-800 underline decoration-teal-500/50 underline-offset-4"
           >
-            <span>Frequently Asked Questions</span>
+            <span>{t.how.linkFaqs}</span>
             <ArrowRight className="w-4 h-4" />
           </a>
           <span className="text-slate-300" aria-hidden="true">|</span>
@@ -262,7 +264,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
             onClick={(e) => { e.preventDefault(); setActivePage('contact'); }}
             className="inline-flex items-center gap-1.5 text-teal-700 hover:text-teal-800 underline decoration-teal-500/50 underline-offset-4"
           >
-            <span>Contact Patient Support</span>
+            <span>{t.how.linkContact}</span>
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>
@@ -273,13 +275,13 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
-              Specialised Medical Care
+              {t.spec.badge}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 font-outfit mt-2">
-              Treatments & Specialties
+              {t.spec.title}
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
-              Treatment at India's NABH and JCI accredited hospitals, and at trusted multi-specialty hospitals across every category - with surgeons who have handled thousands of cases.
+              {t.spec.sub}
             </p>
           </div>
 
@@ -288,7 +290,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
             onClick={(e) => { e.preventDefault(); setActivePage('treatments'); }}
             className="inline-flex items-center gap-2 text-sm font-bold text-teal-700 hover:text-teal-800 transition-colors shrink-0"
           >
-            <span>View All Specialties & Procedures</span>
+            <span>{t.spec.viewAll}</span>
             <ChevronRight className="w-4 h-4" />
           </a>
         </div>
@@ -323,7 +325,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                 </p>
 
                 <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-teal-700 group-hover:text-teal-800">
-                  <span>Explore Procedures</span>
+                  <span>{t.spec.explore}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
@@ -336,13 +338,13 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
           <div className="space-y-2 max-w-2xl text-center md:text-left">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-teal-500/20 text-teal-300 text-xs font-semibold rounded-full border border-teal-500/30">
               <HelpCircle className="w-3.5 h-3.5" />
-              Unlisted Medical Procedures
+              {t.spec.unlistedBadge}
             </div>
             <h3 className="text-2xl font-bold font-outfit text-white">
-              Don't see your treatment?
+              {t.spec.unlistedTitle}
             </h3>
             <p className="text-slate-300 text-sm leading-relaxed">
-              Tell us what you need. Whatever the treatment, our specialised medical team will find the right hospital and specialist for you in India.
+              {t.spec.unlistedDesc}
             </p>
           </div>
 
@@ -351,7 +353,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
               onClick={() => { setActivePage('free-opinion'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               className="w-full sm:w-auto px-6 py-3.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md"
             >
-              Tell us what you need
+              {t.spec.unlistedCta}
             </button>
             <a
               href={primaryWhatsapp}
@@ -360,7 +362,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
               className="w-full sm:w-auto px-6 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4 fill-white/20" />
-              <span>Ask on WhatsApp</span>
+              <span>{t.spec.askWhatsapp}</span>
             </a>
           </div>
         </div>
@@ -372,13 +374,13 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-500/10 px-3.5 py-1.5 rounded-full border border-teal-500/20">
-              Complete Budget Flexibility
+              {t.hosp.badge}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-outfit text-white">
-              A hospital and a package for every budget
+              {t.hosp.title}
             </h2>
             <p className="text-slate-300 text-base leading-relaxed">
-              We are not limited to one kind of hospital. Alongside India's NABH and JCI accredited hospitals, we work with trusted multi-specialty hospitals across every category - so there is always a right option for your budget.
+              {t.hosp.sub}
             </p>
           </div>
 
@@ -410,7 +412,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                       onClick={() => { setActivePage('free-opinion'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                       className="text-xs font-semibold text-teal-400 hover:text-teal-300 flex items-center gap-1.5"
                     >
-                      <span>Request Custom Package Quote</span>
+                      <span>{t.hosp.quoteCta}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -428,39 +430,39 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
           
           <div className="lg:col-span-8 space-y-4">
             <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full">
-              Leadership & Values
+              {t.about.badge}
             </span>
             <h2 className="text-3xl font-extrabold text-slate-900 font-outfit">
-              Two founders. One mission: healthcare travel you can trust.
+              {t.about.title}
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              "Aarogya" means health. "Yatra" means journey. Aarogyatra Global Care LLP was founded to make medical travel to India simple, honest and human.
+              {t.about.quote}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
                 <span className="font-bold text-slate-900 block text-base font-outfit">Dr. Dhyani Rathi</span>
                 <span className="text-xs font-semibold text-teal-700 block">BHMS, MHA, FMC</span>
-                <p className="text-xs text-slate-600">Co-Founder & Managing Director</p>
+                <p className="text-xs text-slate-600">{t.about.role}</p>
               </div>
 
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
                 <span className="font-bold text-slate-900 block text-base font-outfit">Dr. Nensi Savani</span>
                 <span className="text-xs font-semibold text-teal-700 block">BDS, MHA</span>
-                <p className="text-xs text-slate-600">Co-Founder & Managing Director</p>
+                <p className="text-xs text-slate-600">{t.about.role}</p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-4 flex flex-col justify-center gap-3 bg-teal-50 p-6 rounded-2xl border border-teal-200 text-center">
-            <h3 className="text-sm font-bold text-slate-900 font-outfit">Official Registration</h3>
+            <h3 className="text-sm font-bold text-slate-900 font-outfit">{t.about.regTitle}</h3>
             <p className="text-xs text-slate-600">Aarogyatra Global Care LLP<br />LLPIN: ACZ-7789<br />Modasa, Sabarkantha, Gujarat, India</p>
             <a
               href={getPathForRoute('about-us')}
               onClick={(e) => { e.preventDefault(); setActivePage('about-us'); }}
               className="mt-2 w-full py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs rounded-xl shadow-xs block"
             >
-              Read Full Founder Story
+              {t.about.readStory}
             </a>
           </div>
 
@@ -474,13 +476,13 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="space-y-3 max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-500/20 px-3 py-1 rounded-full border border-teal-500/30">
-                Zero Cost • Zero Obligation
+                {t.closing.badge}
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold font-outfit text-white tracking-tight">
-                Send your reports. We'll reply within 48 hours.
+                {t.closing.title}
               </h2>
               <p className="text-teal-100/90 text-sm sm:text-base leading-relaxed">
-                Our specialised medical team will study your reports and send recommended hospital options and a package built around your budget.
+                {t.closing.sub}
               </p>
             </div>
 
@@ -489,7 +491,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                 onClick={() => { setActivePage('free-opinion'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="w-full sm:w-auto px-8 py-4 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm rounded-2xl shadow-xl transition-all active:scale-95"
               >
-                Get Free Medical Opinion
+                {t.closing.ctaPrimary}
               </button>
 
               <a
@@ -499,7 +501,7 @@ export default function HomePage({ setActivePage, setSelectedSpecialtyId }) {
                 className="w-full sm:w-auto px-8 py-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm rounded-2xl shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4 fill-white/20" />
-                <span>WhatsApp Us Direct</span>
+                <span>{t.closing.ctaWhatsapp}</span>
               </a>
             </div>
           </div>

@@ -1,27 +1,29 @@
 import React from 'react';
 import { UserCheck, Building2, Clock, Plane } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function TrustStrip() {
+  const { t } = useLanguage();
   const trustPoints = [
     {
       icon: Building2,
-      title: "NABH & JCI Accredited",
-      subtitle: "India's NABH & JCI accredited hospitals"
+      title: t.trust.t1Title,
+      subtitle: t.trust.t1Sub
     },
     {
       icon: UserCheck,
-      title: "Specialised Medical Team",
-      subtitle: "Reviewed by our specialised medical team"
+      title: t.trust.t2Title,
+      subtitle: t.trust.t2Sub
     },
     {
       icon: Plane,
-      title: "Visa & Travel Support",
-      subtitle: "Medical visa & travel support"
+      title: t.trust.t3Title,
+      subtitle: t.trust.t3Sub
     },
     {
       icon: Clock,
-      title: "4 Weeks of Aftercare",
-      subtitle: "4 weeks of aftercare back home"
+      title: t.trust.t4Title,
+      subtitle: t.trust.t4Sub
     }
   ];
 

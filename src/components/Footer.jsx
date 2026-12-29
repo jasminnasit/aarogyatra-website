@@ -2,8 +2,10 @@ import React from 'react';
 import { MessageCircle, Mail, MapPin, Shield, Instagram, Phone } from 'lucide-react';
 import { getPathForRoute } from '../utils/routes';
 import { treatmentsData } from '../data/treatmentsData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
+  const { t } = useLanguage();
   const handleNavClick = (e, pageId) => {
     e.preventDefault();
     setActivePage(pageId);
@@ -40,13 +42,13 @@ export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
                   AAROGYATRA <span className="text-teal-400 font-light">GLOBAL CARE</span>
                 </span>
                 <span className="text-xs text-slate-400 tracking-wide block">
-                  Your journey to better health
+                  {t.footer.tagline}
                 </span>
               </div>
             </div>
 
             <p className="text-slate-400 text-sm leading-relaxed max-w-md">
-              Aarogyatra Global Care LLP connects international patients to India's NABH and JCI accredited hospitals - from your first message to your full recovery. Healthcare travel you can trust.
+              {t.footer.bio}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -57,7 +59,7 @@ export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
                 className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-sm font-medium transition-colors"
               >
                 <MessageCircle className="w-4 h-4 fill-white/20" />
-                <span>Chat on WhatsApp</span>
+                <span>{t.footer.chatWhatsapp}</span>
               </a>
 
               <a 
@@ -75,7 +77,7 @@ export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
           {/* Col 2: Quick Links */}
           <div>
             <h3 className="font-outfit font-semibold mb-4 tracking-wide uppercase text-xs text-teal-400">
-              Quick Navigation
+              {t.footer.quickNav}
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li><a href={getPathForRoute('home')} onClick={(e) => handleNavClick(e, 'home')} className="hover:text-teal-400 transition-colors">Home</a></li>
@@ -97,7 +99,7 @@ export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
           {/* Col 3: Specialties */}
           <div>
             <h3 className="font-outfit font-semibold mb-4 tracking-wide uppercase text-xs text-teal-400">
-              Specialties
+              {t.footer.specialties}
             </h3>
             <ul className="space-y-2.5 text-sm">
               {treatmentsData.map((treatment) => (
@@ -117,7 +119,7 @@ export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
           {/* Col 4: Contact & LLP Info */}
           <div>
             <h3 className="font-outfit font-semibold mb-4 tracking-wide uppercase text-xs text-teal-400">
-              Contact & Entity
+              {t.footer.contactEntity}
             </h3>
             <ul className="space-y-3 text-sm text-slate-300">
               <li className="flex items-start gap-2.5">
@@ -156,7 +158,7 @@ export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
           <div className="flex items-start gap-3 text-xs text-slate-400 leading-relaxed">
             <Shield className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
             <p>
-              <strong className="text-slate-200 font-semibold">Medical Disclaimer:</strong> Aarogyatra Global Care LLP is a medical travel facilitator. All medical treatment is provided by partner hospitals and their licensed physicians. Information on this website is not medical advice. No guaranteed medical outcomes are implied. Consultations are purely advisory prior to hospital admission and treatment evaluation.
+              <strong className="text-slate-200 font-semibold">{t.footer.disclaimerLabel}</strong> {t.footer.disclaimer}
             </p>
           </div>
         </div>
@@ -165,9 +167,9 @@ export default function Footer({ setActivePage, setSelectedSpecialtyId }) {
         <div className="flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
           <p>© 2026 Aarogyatra Global Care LLP · LLPIN ACZ-7789 · Modasa, Gujarat, India</p>
           <div className="flex items-center gap-6">
-            <a href={getPathForRoute('privacy-policy')} onClick={(e) => handleNavClick(e, 'privacy-policy')} className="hover:text-slate-200 transition-colors">Privacy Policy</a>
-            <a href={getPathForRoute('terms-of-service')} onClick={(e) => handleNavClick(e, 'terms-of-service')} className="hover:text-slate-200 transition-colors">Terms of Service</a>
-            <a href={getPathForRoute('medical-disclaimer')} onClick={(e) => handleNavClick(e, 'medical-disclaimer')} className="hover:text-slate-200 transition-colors">Medical Disclaimer</a>
+            <a href={getPathForRoute('privacy-policy')} onClick={(e) => handleNavClick(e, 'privacy-policy')} className="hover:text-slate-200 transition-colors">{t.footer.privacy}</a>
+            <a href={getPathForRoute('terms-of-service')} onClick={(e) => handleNavClick(e, 'terms-of-service')} className="hover:text-slate-200 transition-colors">{t.footer.terms}</a>
+            <a href={getPathForRoute('medical-disclaimer')} onClick={(e) => handleNavClick(e, 'medical-disclaimer')} className="hover:text-slate-200 transition-colors">{t.footer.medDisclaimer}</a>
           </div>
         </div>
 

@@ -97,3 +97,42 @@ CrUX Field Data (LCP, INP, CLS, FCP, TTFB): **`No Data`** (both Mobile & Desktop
 2. **Floating WhatsApp pill** slightly overlaps the bottom-right corner of the `AAROGYATRA PROMISE` card at `1680×765`.
 3. **Hero CTAs** sit right at the `765px` viewport fold (bottom edge clips slightly on shorter laptop screens).
 4. **Live site's `sameAs`** was missing the real existing **LinkedIn** (`https://in.linkedin.com/company/aarogyatra-global-care`) and **Facebook** pages.
+
+---
+
+## 6. Google Search Console First-Party Baseline (`sc-domain:aarogyatraglobalcare.com`)
+
+Captured `2026-12-30` (property added `2026-12-19`, Web data range `Dec 18–27, 2026`):
+
+| Metric | Value |
+| --- | ---: |
+| Total clicks | **13** |
+| Total impressions | **347** |
+| Average CTR | **3.7%** |
+| Average position | **22.6** |
+| Indexed pages (`12/25/26`) | **28** |
+| Not indexed pages | **9** (`5` Page with redirect, `4` Crawled – currently not indexed) |
+| Crawl requests (90 days) | **144** |
+| AI Controls → **Search generative AI** | **`Include`** |
+| `robots.txt` status | **`All files are valid`** |
+| `sitemap.xml` (resubmitted `Dec 30, 2026`) | **`Success` (`23` discovered pages)** |
+
+**Top 5 Queries (of 42 total):**
+1. `co founder` — 1 click, 2 impressions
+2. `globalcare health` — 0 clicks, 24 impressions
+3. `advanced cancer treatment in india` — 0 clicks, 13 impressions
+4. `medical treatment cost` — 0 clicks, 10 impressions
+5. `global patient care` — 0 clicks, 7 impressions
+
+**Priority URLs Requested for Re-Indexing (`5/5` succeeded, `Dec 30, 2026`):**
+- `/`
+- `/treatments/`
+- `/medical-visa-for-india-international-patients/`
+- `/cardiac-treatment-in-india/`
+- `/about-us/`
+
+**Bing Webmaster Tools (`https://aarogyatraglobalcare.com/`, imported `2026-12-30`):**
+- **Status:** Verified & active (data processing — check back in 48 hours for clicks/impressions/AI Performance BETA).
+- **Sitemap submitted:** `https://www.aarogyatraglobalcare.com/sitemap.xml` (`Processing`, `0` errors, `0` warnings).
+- **URL Submission (`5/5` succeeded, `95/100` daily quota left):** `/`, `/treatments/`, `/medical-visa-for-india-international-patients/`, `/cardiac-treatment-in-india/`, `/about-us/`.
+- **IndexNow:** Available for later setup (not yet enabled).

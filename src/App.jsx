@@ -19,9 +19,27 @@ import BlogPage from './pages/BlogPage';
 import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
 import SEOHead from './components/SEOHead';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { getPathForRoute, resolveRouteFromLocation } from './utils/routes';
 
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+
+function LanguageNotice({ activePage }) {
+  const { lang, setLang, t } = useLanguage();
+  if (lang === 'en' || activePage === 'home' || !t.nav.switchNotice) return null;
+  return (
+    <div className="bg-teal-50 border-b border-teal-200 text-teal-900 text-xs px-4 py-2 text-center flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span>{t.nav.switchNotice}</span>
+      <button
+        type="button"
+        onClick={() => setLang('en')}
+        className="font-semibold underline hover:text-teal-700 cursor-pointer"
+      >
+        {t.nav.backToEnglish}
+      </button>
+    </div>
+  );
+}
 
 export default function App() {
   const initialResolved = resolveRouteFromLocation();
@@ -105,12 +123,14 @@ export default function App() {
   }
 
   return (
+    <LanguageProvider>
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-teal-500 selection:text-white">
       {/* Dynamic SEO Meta Manager */}
       <SEOHead page={activePage} specialtyId={selectedSpecialtyId} />
 
       {/* Header Navigation */}
       <Navbar activePage={activePage} setActivePage={handleSetActivePage} />
+      <LanguageNotice activePage={activePage} />
 
       {/* Main Page Body */}
       <main className="flex-grow">
@@ -210,5 +230,6 @@ export default function App() {
         setSelectedSpecialtyId={handleSetSelectedSpecialtyId}
       />
     </div>
+    </LanguageProvider>
   );
 }

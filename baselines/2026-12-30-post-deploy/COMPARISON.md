@@ -1,22 +1,23 @@
 # Pre-Deploy vs Post-Deploy Comparison (2026-12-30)
 
-- **Baseline:** [../2026-12-30-pre-deploy/BASELINE-REPORT.md](../2026-12-30-pre-deploy/BASELINE-REPORT.md) (`q6rbailizqrlwv0zdsq3gn`)
-- **Post-Deploy (commit `6e4814c`):** [live-crawl-post-deploy.json](live-crawl-post-deploy.json) (`iyi3sjfyul8bpthyi9iiqh`)
+- **Baseline (before):** [../2026-12-30-pre-deploy/BASELINE-REPORT.md](../2026-12-30-pre-deploy/BASELINE-REPORT.md) (`q6rbailizqrlwv0zdsq3gn`)
+- **Intermediate deploy (`6e4814c`):** `iyi3sjfyul8bpthyi9iiqh` (Mobile `99`, Desktop `79` due to CLS `0.441`, `2` Schema warnings)
+- **Final verified deploy (`8e8a5f4`):** [live-crawl-post-deploy.json](live-crawl-post-deploy.json) (`50ops0szn54mx8v7y14bpy`, captured `30 Dec 2026, 00:15 IST`)
 
 ## PageSpeed Insights (Lighthouse `13.9.0`)
 
-| Metric | Mobile Before | Mobile After | Desktop Before | Desktop After |
+| Metric | Mobile Before | Mobile Final (`8e8a5f4`) | Desktop Before | Desktop Final (`8e8a5f4`) |
 | --- | ---: | ---: | ---: | ---: |
-| **Performance** | `88` | **`99`** (+11) | `99` | `79` (CLS regression — fix ready locally) |
+| **Performance** | `88` | **`100`** (+12) | `99` | **`98`** |
 | **Accessibility** | `100` | **`100`** | `100` | **`100`** |
 | **Best Practices** | `92` | **`100`** (+8) | `92` | **`100`** (+8) |
 | **SEO** | `100` | **`100`** | `100` | **`100`** |
-| **Agentic Browsing** | `3/3` | **`3/3`** | `3/3` | `2/3` (CLS `0.441` — fix ready locally) |
-| **LCP** | `3.9 s` | **`1.5 s`** (-2.4 s!) | `0.9 s` | `1.1 s` |
-| **FCP** | `0.9 s` | `1.5 s` | `0.3 s` | `0.4 s` |
-| **TBT** | `60 ms` | **`30 ms`** | `10 ms` | **`0 ms`** |
-| **CLS** | `0` | `0.053` | `0` | `0.441` |
-| **Speed Index** | `2.4 s` | **`2.0 s`** | `0.6 s` | **`0.5 s`** |
+| **Agentic Browsing** | `3/3` | **`3/3`** | `3/3` | **`3/3`** |
+| **LCP** | `3.9 s` | **`0.9 s`** (-3.0 s!) | `0.9 s` | `1.1 s` |
+| **FCP** | `0.9 s` | **`0.9 s`** | `0.3 s` | **`0.3 s`** |
+| **TBT** | `60 ms` | **`0 ms`** | `10 ms` | **`0 ms`** |
+| **CLS** | `0` | **`0.008`** | `0` | **`0.034`** |
+| **Speed Index** | `2.4 s` | **`1.4 s`** | `0.6 s` | **`0.6 s`** |
 
 ## Live Technical Crawl (All 23 Sitemap URLs)
 
@@ -38,8 +39,8 @@
 
 ## Schema.org Validator
 
-| URL | Before | After (`6e4814c`) |
+| URL | Before | Final (`8e8a5f4`) |
 | --- | --- | --- |
 | `/` | `6` errors, `9` warnings | **`0` errors, `0` warnings** |
 | `/cardiac-treatment-in-india/` | — | **`0` errors, `0` warnings** |
-| `/medical-visa-for-india-international-patients/` | — | **`0` errors, `2` warnings** (`BlogPosting.reviewedBy` — fixed locally by moving to `WebPage.reviewedBy`) |
+| `/medical-visa-for-india-international-patients/` | — | **`0` errors, `0` warnings** |

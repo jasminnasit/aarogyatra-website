@@ -1,20 +1,23 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { getPathForRoute } from '../utils/routes';
+import { useLanguage } from '../i18n/LanguageContext';
+import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Navbar({ activePage, setActivePage }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { t } = useLanguage();
 
   const navLinks = [
-    { id: 'home', label: 'Home' },
-    { id: 'how-it-works', label: 'How It Works' },
-    { id: 'treatments', label: 'Treatments' },
-    { id: 'hospitals-packages', label: 'Hospitals & Packages' },
-    { id: 'patient-journey', label: 'Your Journey' },
-    { id: 'faqs', label: 'FAQs' },
-    { id: 'blog', label: 'Blog' },
-    { id: 'about-us', label: 'About Us' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'home', label: t.nav.home },
+    { id: 'how-it-works', label: t.nav.howItWorks },
+    { id: 'treatments', label: t.nav.treatments },
+    { id: 'hospitals-packages', label: t.nav.hospitals },
+    { id: 'patient-journey', label: t.nav.journey },
+    { id: 'faqs', label: t.nav.faqs },
+    { id: 'blog', label: t.nav.blog },
+    { id: 'about-us', label: t.nav.about },
+    { id: 'contact', label: t.nav.contact },
   ];
 
   const handleNavClick = (e, pageId) => {
@@ -33,38 +36,37 @@ export default function Navbar({ activePage, setActivePage }) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs transition-all">
-      {/* Main Navbar - Strictly Single Line Height */}
+    <header className="sticky top-0 z-50 bg-white border-b border-[#E3DFD7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 xl:h-20 flex-nowrap gap-2">
-
+        <div className="flex justify-between items-center h-18 lg:h-20 gap-4">
           {/* Logo */}
           <a
             href="/"
             onClick={(e) => handleNavClick(e, 'home')}
-            className="flex items-center gap-2.5 text-left group shrink-0"
+            className="flex items-center gap-3 text-left shrink-0 group"
           >
             <img
               src="/logo.jpg"
               alt="Aarogyatra Global Care Logo"
               width="48"
               height="48"
-              className="h-10 xl:h-12 w-auto object-contain rounded-lg shadow-xs group-hover:scale-105 transition-transform bg-white p-0.5"
+              className="h-10 lg:h-11 w-auto object-contain"
             />
             <div className="flex flex-col justify-center">
-              <span className="font-extrabold text-base xl:text-lg tracking-tight text-slate-900 font-outfit leading-tight">
+              <span className="font-serif-display font-semibold text-lg lg:text-[1.15rem] tracking-[0.06em] text-[#0F2537] leading-none">
                 AAROGYATRA
               </span>
-              <span className="text-[10px] xl:text-[11px] text-teal-700 font-bold tracking-wider uppercase leading-none mt-0.5">
-                GLOBAL CARE LLP
+              <span className="text-[10px] text-[#0E6B63] font-semibold tracking-[0.18em] uppercase leading-none mt-1.5">
+                Global Care LLP
               </span>
             </div>
           </a>
 
-          {/* Desktop Navigation Links - Single Line, No Wrap */}
-          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1 flex-nowrap">
+          {/* Desktop Navigation */}
+          <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-1 xl:gap-2">
             {navLinks.map((link) => {
-              const href = link.id === 'how-it-works' ? '/#how-it-works-section' : getPathForRoute(link.id);
+              const href =
+                link.id === 'how-it-works' ? '/#how-it-works-section' : getPathForRoute(link.id);
               const isBlogActive =
                 link.id === 'blog' &&
                 (activePage === 'blog' ||
@@ -72,57 +74,65 @@ export default function Navbar({ activePage, setActivePage }) {
                   activePage === 'why-international-patients-choose-india' ||
                   activePage === 'medical-treatment-cost-india' ||
                   activePage === 'medical-visa-india-guide');
-              const isActive = activePage === link.id || isBlogActive;
+              const isActive =
+                activePage === link.id ||
+                (link.id === 'treatments' && activePage === 'specialty-detail') ||
+                isBlogActive;
               return (
                 <a
                   key={link.id}
                   href={href}
                   onClick={(e) => handleNavClick(e, link.id)}
-                  className={`px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-all ${isActive
-                      ? 'text-teal-700 bg-teal-50 font-semibold'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
+                  className={`relative px-2 xl:px-2.5 py-2 text-[13px] xl:text-[13.5px] whitespace-nowrap transition-colors ${isActive
+                    ? 'text-[#0F2537] font-semibold'
+                    : 'text-[#5A6B78] hover:text-[#0F2537] font-medium'
                     }`}
                 >
                   {link.label}
+                  {isActive && (
+                    <span className="absolute left-2 right-2 -bottom-[1px] h-[2px] bg-[#0E6B63]" />
+                  )}
                 </a>
               );
             })}
           </nav>
 
-          {/* Right CTA Buttons - Single Line */}
-          <div className="hidden lg:flex items-center shrink-0">
+          {/* Desktop Primary Action */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <LanguageSwitcher />
             <a
               href={getPathForRoute('free-opinion')}
               onClick={(e) => handleNavClick(e, 'free-opinion')}
-              className="relative inline-flex items-center justify-center px-4 xl:px-5 py-2 text-xs xl:text-sm font-semibold text-white whitespace-nowrap transition-all bg-gradient-to-r from-teal-700 to-teal-800 rounded-xl shadow-md hover:from-teal-800 hover:to-teal-900 hover:shadow-lg hover:shadow-teal-700/25 active:scale-95"
+              className="relative inline-flex items-center justify-center px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-semibold text-white whitespace-nowrap transition-all bg-gradient-to-r from-teal-700 to-teal-800 rounded-xl shadow-md hover:from-teal-800 hover:to-teal-900 hover:shadow-lg hover:shadow-teal-700/25 active:scale-95"
             >
-              Get Free Medical Opinion
+              {t.nav.freeOpinionShort}
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Actions */}
           <div className="flex items-center lg:hidden gap-2 shrink-0">
             <a
               href={getPathForRoute('free-opinion')}
               onClick={(e) => handleNavClick(e, 'free-opinion')}
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-teal-700 rounded-lg shadow-xs whitespace-nowrap"
+              className="px-3 py-1.5 text-xs font-semibold text-white bg-[#0F2537] hover:bg-[#0E6B63] rounded-md whitespace-nowrap transition-colors"
             >
-              Free Opinion
+              {t.nav.freeOpinionShort}
             </a>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-hidden"
+              className="p-2 rounded-md text-[#0F2537] hover:bg-[#F2EFE9] focus:outline-hidden"
               aria-label="Toggle Navigation"
+              aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 animate-in slide-in-from-top duration-200">
           {navLinks.map((link) => {
@@ -141,13 +151,14 @@ export default function Navbar({ activePage, setActivePage }) {
               </a>
             );
           })}
+          <LanguageSwitcher mobile />
           <div className="pt-2">
             <a
               href={getPathForRoute('free-opinion')}
               onClick={(e) => handleNavClick(e, 'free-opinion')}
-              className="block w-full text-center py-3 text-base font-semibold text-white bg-teal-700 rounded-xl shadow-md"
+              className="block w-full text-center py-3 text-sm font-semibold text-white bg-[#0F2537] hover:bg-[#0E6B63] rounded-md transition-colors"
             >
-              Get a Free Medical Opinion
+              {t.nav.freeOpinion}
             </a>
           </div>
         </div>

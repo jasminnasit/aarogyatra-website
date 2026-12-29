@@ -40,7 +40,8 @@ app.use(
         connectSrc: ["'self'", 'https:'],
         frameSrc: ["'self'", 'https://www.googletagmanager.com', 'https://td.doubleclick.net'],
         objectSrc: ["'none'"],
-        baseUri: ["'self'"]
+        baseUri: ["'self'"],
+        ...(config.isProd ? {} : { upgradeInsecureRequests: null })
       }
     },
     frameguard: { action: 'sameorigin' },
